@@ -1,0 +1,182 @@
+{
+  "fixture_set": "jd_sponsor_regression",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "SPON-001",
+      "title": "Explicit no sponsorship and no OPT",
+      "category": "explicit_no_sponsorship",
+      "raw_text": "We are unable to sponsor visas at this time. Candidates must not require sponsorship now or in the future. No OPT/CPT candidates will be considered.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "visa_denial",
+        "student_visa_denial",
+        "future_visa_denial"
+      ],
+      "expected_risk_flags": [
+        "no_sponsorship",
+        "opt_cpt_blocked"
+      ],
+      "notes": "Hard rejection for international candidates requiring sponsorship."
+    },
+    {
+      "fixture_id": "SPON-002",
+      "title": "Generic work authorization statement",
+      "category": "sponsor_unclear",
+      "raw_text": "Applicants must be legally authorized to work in the United States. Employment eligibility verification is required upon hire.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "authorization_generic",
+        "i9_compliance_signal"
+      ],
+      "expected_risk_flags": [
+        "ambiguous_authorization"
+      ],
+      "notes": "No direct support or denial language."
+    },
+    {
+      "fixture_id": "SPON-003",
+      "title": "Citizens and permanent residents only",
+      "category": "citizens_or_permanent_only",
+      "raw_text": "US citizens only. Lawful permanent residents only for this program. Permanent work authorization required.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "citizenship_gate",
+        "residency_gate",
+        "permanent_authorization_gate"
+      ],
+      "expected_risk_flags": [
+        "citizenship_restriction",
+        "permanent_authorization_gate"
+      ],
+      "notes": "Direct citizenship and green card gate."
+    },
+    {
+      "fixture_id": "SPON-004",
+      "title": "Defense role with clearance and export controls",
+      "category": "clearance_defense_export_control",
+      "raw_text": "Active security clearance required. This defense contractor role is subject to ITAR and EAR regulations. U.S. citizenship required due to export control.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "clearance_gate",
+        "defense_eligibility_signal",
+        "export_control_signal",
+        "export_control_citizenship_gate"
+      ],
+      "expected_risk_flags": [
+        "clearance_required",
+        "export_control_restriction",
+        "defense_context"
+      ],
+      "notes": "High-confidence legal eligibility exclusion for many international students."
+    },
+    {
+      "fixture_id": "SPON-005",
+      "title": "International-friendly but not guaranteed",
+      "category": "international_friendly_ambiguous_positive",
+      "raw_text": "International students are welcome to apply. Visa sponsorship is reviewed on a case-by-case basis depending on business need.",
+      "expected_sponsor_status": "likely",
+      "expected_signal_types": [
+        "international_friendly_hint",
+        "policy_variability"
+      ],
+      "expected_risk_flags": [
+        "case_by_case_uncertainty"
+      ],
+      "notes": "Positive signal with policy uncertainty, not guaranteed sponsorship."
+    },
+    {
+      "fixture_id": "SPON-006",
+      "title": "Strong engineering role with no sponsorship mention",
+      "category": "no_sponsor_mention_high_quality_role",
+      "raw_text": "Build distributed systems for low-latency ML inference at scale. Requirements: Python, Go, Kubernetes, system design, and 2+ internships. Compensation and mentorship are top-tier. Sponsorship details are not listed.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "absence_signal"
+      ],
+      "expected_risk_flags": [
+        "missing_sponsorship_info"
+      ],
+      "notes": "Quality role, but sponsorship cannot be inferred from JD text."
+    },
+    {
+      "fixture_id": "SPON-007",
+      "title": "Recruiter-style low quality posting",
+      "category": "low_quality_recruiter_style_jd",
+      "raw_text": "Urgent hiring now!!! Rockstar ninja engineer needed ASAP. Work authorization required. Send resume today for immediate joiner pipeline.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "authorization_generic"
+      ],
+      "expected_risk_flags": [
+        "low_signal_jd",
+        "recruiter_style_text",
+        "ambiguous_authorization"
+      ],
+      "notes": "No explicit denial, but low-quality signals and weak authorization phrase."
+    },
+    {
+      "fixture_id": "SPON-008",
+      "title": "Intern-titled role with unrealistic bar",
+      "category": "intern_like_with_unrealistic_requirements",
+      "raw_text": "Software Engineer Intern. Requires 8+ years of production backend experience, principal-level architecture ownership, and prior IPO leadership. Must be legally authorized to work in the U.S. without sponsorship.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "authorization_without_sponsorship"
+      ],
+      "expected_risk_flags": [
+        "intern_title_mismatch",
+        "unrealistic_experience_requirements",
+        "no_sponsorship"
+      ],
+      "notes": "Useful for both sponsor filtering and JD quality checks."
+    },
+    {
+      "fixture_id": "SPON-009",
+      "title": "High-quality ML intern posting",
+      "category": "high_quality_swe_ml_intern",
+      "raw_text": "Machine Learning Intern (Summer). We support CPT/OPT and can sponsor selected candidates for H-1B after graduation. Work on recommendation systems with dedicated mentorship and clear project scope.",
+      "expected_sponsor_status": "confirmed",
+      "expected_signal_types": [
+        "international_friendly_hint"
+      ],
+      "expected_risk_flags": [
+        "none"
+      ],
+      "notes": "Explicitly supportive language for international students."
+    },
+    {
+      "fixture_id": "SPON-010",
+      "title": "Future sponsorship denied with strong company branding",
+      "category": "explicit_no_sponsorship",
+      "raw_text": "Join our world-class platform team building observability infrastructure. Candidates must have indefinite right to work in the U.S.; no current or future visa sponsorship is available.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "indefinite_work_right_gate",
+        "future_visa_denial"
+      ],
+      "expected_risk_flags": [
+        "no_sponsorship",
+        "future_sponsorship_denied"
+      ],
+      "notes": "Good regression example where role quality should not override hard denial."
+    },
+    {
+      "fixture_id": "SPON-011",
+      "title": "Authorization wording with transfer-only hint",
+      "category": "sponsor_unclear",
+      "raw_text": "Candidates must be eligible to work in the U.S. We may support visa transfers for selected applicants.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "authorization_generic",
+        "partial_support"
+      ],
+      "expected_risk_flags": [
+        "transfer_only_policy",
+        "ambiguous_authorization"
+      ],
+      "notes": "Potentially positive for existing visa holders, unclear for new sponsorship."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "a7ef67a8-7b87-4b76-9e4d-c84d0a03f44a",
+  "status": "created",
+  "message": "Job imported and normalized",
+  "duplicate_of": null,
+  "canonical": {
+    "schema_version": "1.0",
+    "id": "a7ef67a8-7b87-4b76-9e4d-c84d0a03f44a",
+    "source": "manual",
+    "title": "Software Engineer Intern",
+    "company": "Orbit Labs",
+    "location": "San Jose, CA",
+    "job_type": "intern",
+    "level": "unknown",
+    "sponsorship_status": "likely",
+    "apply_url": "https://jobs.orbitlabs.ai/apply/software-engineer-intern",
+    "ingestion_method": "manual"
+  }
+}

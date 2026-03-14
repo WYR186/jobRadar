@@ -1,0 +1,111 @@
+{
+  "fixture_set": "scoring_contract_cases",
+  "version": "0.2.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "SCR-001",
+      "title": "Valid score result with breakdown",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "job_id": "job-001",
+        "resume_id": "resume-ml",
+        "total_score": 0.87,
+        "breakdown": {
+          "sponsorship_score": 0.9,
+          "skill_match_score": 0.85,
+          "domain_match_score": 0.9,
+          "level_match_score": 0.8,
+          "recency_score": 0.88,
+          "sponsorship_reason": "JD supports OPT and future H-1B sponsorship.",
+          "skill_match_reason": "Strong overlap in Python and ML systems.",
+          "recommended_resume_reason": "ML variant matches required model deployment work."
+        },
+        "recommended_resume_id": "resume-ml",
+        "recommended_resume_variant": "ml",
+        "worth_applying": true,
+        "priority": "high"
+      },
+      "notes": "Baseline contract fixture for ScoreResult."
+    },
+    {
+      "fixture_id": "SCR-002",
+      "title": "Invalid score result due to out-of-range total score",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "job_id": "job-missing-breakdown",
+        "total_score": 1.2,
+        "priority": "normal"
+      },
+      "notes": "Numeric range guard for score sanity checks."
+    },
+    {
+      "fixture_id": "SCR-003",
+      "title": "Invalid score result due to bad priority",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "job_id": "job-bad-priority",
+        "total_score": 0.75,
+        "breakdown": {
+          "sponsorship_score": 0.8,
+          "skill_match_score": 0.7,
+          "domain_match_score": 0.7,
+          "level_match_score": 0.7,
+          "recency_score": 0.8
+        },
+        "priority": "urgent"
+      },
+      "notes": "Enum sanity guard for priority field."
+    },
+    {
+      "fixture_id": "SCR-004",
+      "title": "Invalid score result due to empty recommended resume id",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "job_id": "job-empty-resume-id",
+        "total_score": 0.8,
+        "breakdown": {
+          "sponsorship_score": 0.8,
+          "skill_match_score": 0.82,
+          "domain_match_score": 0.8,
+          "level_match_score": 0.78,
+          "recency_score": 0.8,
+          "sponsorship_reason": "Supportive sponsor policy."
+        },
+        "recommended_resume_id": "   ",
+        "recommended_resume_variant": "swe",
+        "worth_applying": true,
+        "priority": "high"
+      },
+      "notes": "Contract check for best resume id shape."
+    },
+    {
+      "fixture_id": "SCR-PLACEHOLDER-001",
+      "title": "Pending class_label and route_scores shared contract freeze",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "job_id": "job-placeholder",
+        "total_score": 0.5,
+        "breakdown": {
+          "sponsorship_score": 0.5,
+          "skill_match_score": 0.5,
+          "domain_match_score": 0.5,
+          "level_match_score": 0.5,
+          "recency_score": 0.5
+        },
+        "priority": "normal"
+      },
+      "notes": "Waiting on shared contract freeze for class_label and route_scores in shared schema."
+    }
+  ]
+}

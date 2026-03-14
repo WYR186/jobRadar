@@ -1,0 +1,186 @@
+{
+  "fixture_set": "sponsor_benchmark_cases",
+  "version": "0.2.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "SPON-B001",
+      "category": "explicit_no_sponsorship",
+      "raw_text": "Applicants must be legally authorized to work in the U.S. and we offer no visa sponsorship for this role.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "visa_denial"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "no_sponsorship"
+      ],
+      "notes": "Direct and explicit no-sponsorship language."
+    },
+    {
+      "fixture_id": "SPON-B002",
+      "category": "future_sponsorship_not_supported",
+      "raw_text": "Candidates must not require sponsorship now or in the future. The company will not initiate visa sponsorship at any stage.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "visa_denial",
+        "future_visa_denial"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "future_sponsorship_denied"
+      ],
+      "notes": "Covers explicit future-denial policy phrasing."
+    },
+    {
+      "fixture_id": "SPON-B003",
+      "category": "citizens_or_green_card_restriction",
+      "raw_text": "U.S. citizens only for this position due to program requirements.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "citizenship_gate"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "citizenship_restriction"
+      ],
+      "notes": "Citizenship gate with no ambiguity."
+    },
+    {
+      "fixture_id": "SPON-B004",
+      "category": "citizens_or_green_card_restriction",
+      "raw_text": "Lawful permanent residents only. Permanent work authorization required.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "residency_gate",
+        "permanent_authorization_gate"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "green_card_only"
+      ],
+      "notes": "Green-card style restriction."
+    },
+    {
+      "fixture_id": "SPON-B005",
+      "category": "security_clearance_export_control",
+      "raw_text": "Active Secret clearance required. This role supports defense programs and is subject to ITAR restrictions.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "clearance_gate",
+        "defense_eligibility_signal",
+        "export_control_signal"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "clearance_required",
+        "itar_restricted"
+      ],
+      "notes": "High-risk legal eligibility constraints for international applicants."
+    },
+    {
+      "fixture_id": "SPON-B006",
+      "category": "sponsor_unclear_with_authorization_language",
+      "raw_text": "Applicants must be eligible to work in the U.S. Employment eligibility verification is required after offer acceptance.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "authorization_generic",
+        "i9_compliance_signal"
+      ],
+      "expected_confidence_band": "medium",
+      "expected_red_flags": [
+        "ambiguous_authorization"
+      ],
+      "notes": "Generic authorization text without explicit sponsorship policy."
+    },
+    {
+      "fixture_id": "SPON-B007",
+      "category": "international_student_friendly_or_neutral",
+      "raw_text": "International students are welcome to apply. Visa sponsorship decisions are made on a case-by-case basis.",
+      "expected_sponsor_status": "likely",
+      "expected_signal_types": [
+        "international_friendly_hint",
+        "policy_variability"
+      ],
+      "expected_confidence_band": "medium",
+      "expected_red_flags": [
+        "case_by_case_uncertainty"
+      ],
+      "notes": "Positive language with policy ambiguity."
+    },
+    {
+      "fixture_id": "SPON-B008",
+      "category": "international_student_friendly_or_neutral",
+      "raw_text": "Machine Learning Intern (Summer). We support CPT/OPT and can sponsor selected candidates for H-1B after graduation.",
+      "expected_sponsor_status": "confirmed",
+      "expected_signal_types": [
+        "international_friendly_hint"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "none"
+      ],
+      "notes": "Explicit international-student-friendly sponsorship policy."
+    },
+    {
+      "fixture_id": "SPON-B009",
+      "category": "no_sponsor_mention_high_quality_intern",
+      "raw_text": "Software Engineering Intern on distributed systems. Build internal reliability tooling in Python and Go with mentorship, code review, and on-call shadowing.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [],
+      "expected_confidence_band": "low",
+      "expected_red_flags": [
+        "missing_sponsorship_info"
+      ],
+      "notes": "High-quality role but no explicit sponsor policy language."
+    },
+    {
+      "fixture_id": "SPON-B010",
+      "category": "confusing_legal_language_false_positive_risk",
+      "raw_text": "All employment is contingent upon successful completion of Form I-9, E-Verify, and background checks. Equal Opportunity Employer statement applies to all applicants.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "i9_compliance_signal"
+      ],
+      "expected_confidence_band": "low",
+      "expected_red_flags": [
+        "legal_compliance_text_only",
+        "false_positive_risk"
+      ],
+      "notes": "Designed to prevent false denials from compliance boilerplate."
+    },
+    {
+      "fixture_id": "SPON-B011",
+      "category": "mixed_signal_ambiguous_outcome",
+      "raw_text": "Applicants should be legally authorized to work in the U.S. We may support visa transfers for selected candidates, but new sponsorship is reviewed individually.",
+      "expected_sponsor_status": "unknown",
+      "expected_signal_types": [
+        "authorization_generic",
+        "partial_support",
+        "policy_variability"
+      ],
+      "expected_confidence_band": "medium",
+      "expected_red_flags": [
+        "transfer_only_policy",
+        "mixed_signal_policy"
+      ],
+      "notes": "Mixed policy language with no guaranteed pathway for new sponsorship."
+    },
+    {
+      "fixture_id": "SPON-B012",
+      "category": "mixed_signal_ambiguous_outcome",
+      "raw_text": "U.S. citizenship required due to export control, but exceptional candidates needing sponsorship may contact recruiting for future opportunities.",
+      "expected_sponsor_status": "denied",
+      "expected_signal_types": [
+        "export_control_citizenship_gate",
+        "inquiry_signal"
+      ],
+      "expected_confidence_band": "high",
+      "expected_red_flags": [
+        "export_control_restriction",
+        "mixed_signal_policy"
+      ],
+      "notes": "Hard legal gate dominates a weaker inquiry-oriented statement."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "matrix_id": "final_acceptance_matrix",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "overall_test_run": {
+    "command": "pytest -q",
+    "result": "pass",
+    "passed": 105,
+    "failed": 0,
+    "skipped": 7,
+    "notes": "Latest baseline run after export/archive/readiness QA pack integration."
+  },
+  "domains": [
+    {
+      "domain": "import_normalization",
+      "capability": "Normalize imported job payload into stable canonical fields for downstream scoring and notifications.",
+      "representative_tests": [
+        "tests/regression/test_import_normalization_regression_fixtures.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/import_cases/import_normalization_regression_cases.json"
+      ],
+      "current_status": "pass",
+      "notes": "Normalization and dedup-oriented canonicalization are stable on covered patterns.",
+      "demo_safe": true
+    },
+    {
+      "domain": "sponsor_detection",
+      "capability": "Detect sponsor/work-authorization signals and map to sponsor-sensitive outcomes.",
+      "representative_tests": [
+        "tests/regression/test_sponsor_benchmark_fixtures.py",
+        "tests/regression/test_sponsor_regression_fixtures.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/sponsor_cases/sponsor_benchmark_cases.json",
+        "fixtures/sponsor_cases/jd_regression_cases.json"
+      ],
+      "current_status": "pass",
+      "notes": "Strong explicit denial/approval language is stable; legal-ambiguous phrasing still needs caution.",
+      "demo_safe": true
+    },
+    {
+      "domain": "extraction_output",
+      "capability": "Produce ExtractionResult-compatible payload with sponsor evidence and extraction metadata.",
+      "representative_tests": [
+        "tests/contracts/test_extraction_output_contracts.py",
+        "tests/contracts/test_fixture_contract_cases.py",
+        "tests/regression/test_extraction_regression_fixtures.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/extraction_cases/extraction_contract_cases.json",
+        "fixtures/extraction_cases/extraction_regression_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "Contract-level shape is stable; evidence provenance granularity remains contract-freeze sensitive.",
+      "demo_safe": true
+    },
+    {
+      "domain": "score_classification",
+      "capability": "Generate score/classification outputs and preserve label boundaries across upgrades.",
+      "representative_tests": [
+        "tests/contracts/test_score_classification_contracts.py",
+        "tests/regression/test_scoring_regression_fixtures.py",
+        "tests/regression/test_classification_boundary_cases.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/scoring_cases/scoring_contract_cases.json",
+        "fixtures/scoring_cases/scoring_regression_cases.json",
+        "fixtures/scoring_cases/classification_boundary_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "Core behavior is stable; boundary labels remain sensitive to scoring weight adjustments.",
+      "demo_safe": true
+    },
+    {
+      "domain": "resume_routing",
+      "capability": "Select best resume variant and keep routing order consistent.",
+      "representative_tests": [
+        "tests/regression/test_resume_routing_validation_fixtures.py",
+        "tests/contracts/test_resume_route_payload_contracts.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/scoring_cases/resume_routing_validation_cases.json",
+        "fixtures/scoring_cases/resume_route_payload_contract_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "Route consistency is covered; standalone route payload is still QA-layer contract.",
+      "demo_safe": true
+    },
+    {
+      "domain": "notifications_digest",
+      "capability": "Route realtime/digest notification decisions and suppress duplicates safely.",
+      "representative_tests": [
+        "tests/regression/test_notification_regression_fixtures.py",
+        "tests/regression/test_digest_regression_fixtures.py",
+        "tests/regression/test_dedup_boundary_cases.py",
+        "tests/contracts/test_notification_feedback_contracts.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/notification_cases/notification_regression_cases.json",
+        "fixtures/notification_cases/digest_regression_cases.json",
+        "fixtures/notification_cases/dedup_boundary_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "Notification routing and dedup boundaries are covered; digest/history contracts are still QA-layer.",
+      "demo_safe": true
+    },
+    {
+      "domain": "feedback_events",
+      "capability": "Validate feedback event payloads and preserve job association integrity.",
+      "representative_tests": [
+        "tests/regression/test_feedback_event_validation_fixtures.py",
+        "tests/contracts/test_notification_feedback_contracts.py",
+        "tests/contracts/test_schema_contract_validators.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/notification_cases/feedback_event_validation_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "Shared-safe actions are stable; extended hiring-funnel actions are QA-layer only.",
+      "demo_safe": true
+    },
+    {
+      "domain": "export_archive_readiness",
+      "capability": "Validate export/archive payload integrity and ownership-readiness/config-boundary honesty for v8 foundation work.",
+      "representative_tests": [
+        "tests/contracts/test_export_archive_contracts.py",
+        "tests/regression/test_export_archive_fixtures.py",
+        "tests/unit/test_export_archive_validation_helpers.py"
+      ],
+      "representative_fixtures": [
+        "fixtures/export_cases/export_archive_contract_cases.json",
+        "fixtures/export_cases/ownership_readiness_sanity_cases.json",
+        "fixtures/export_cases/config_boundary_validation_cases.json"
+      ],
+      "current_status": "partial",
+      "notes": "QA-layer contracts are stable for readiness validation; shared schema ownership remains pending.",
+      "demo_safe": true
+    },
+    {
+      "domain": "aggregate_read_apis",
+      "capability": "Aggregate/detail read payload integrity for acceptance walkthroughs.",
+      "representative_tests": [],
+      "representative_fixtures": [],
+      "current_status": "risky",
+      "notes": "No dedicated acceptance tests in current Focused Specialist scope; treat as integration-dependent.",
+      "demo_safe": false
+    }
+  ]
+}

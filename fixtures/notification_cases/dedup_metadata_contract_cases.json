@@ -1,0 +1,48 @@
+{
+  "fixture_set": "dedup_metadata_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "DMET-001",
+      "expected_valid": true,
+      "payload": {
+        "job_id": "job-1001",
+        "canonical_identity": "acme|ml_intern|remote",
+        "dedup_key": "acme_ml_intern_remote",
+        "mode": "realtime",
+        "previous_notifications": [
+          {
+            "mode": "realtime",
+            "sent_at": "2026-03-13T10:00:00Z",
+            "score": 0.81
+          }
+        ],
+        "cooldown_seconds": 21600,
+        "elapsed_seconds": 8000
+      },
+      "notes": "Valid dedup metadata for cooldown evaluation."
+    },
+    {
+      "fixture_id": "DMET-002",
+      "expected_valid": false,
+      "payload": {
+        "job_id": "",
+        "canonical_identity": "",
+        "dedup_key": "",
+        "mode": "instant",
+        "previous_notifications": [
+          {
+            "mode": "digest",
+            "sent_at": "bad-ts",
+            "score": 1.2
+          }
+        ],
+        "cooldown_seconds": -1,
+        "elapsed_seconds": -2,
+        "should_send_override": true
+      },
+      "notes": "Invalid dedup payload shape and value ranges."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "fixture_set": "notification_dedup_boundary_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "DEDUP-001",
+      "category": "same_job_same_mode_repeated",
+      "dedup_snapshot": {
+        "job_id": "job-601",
+        "canonical_identity": "acme|swe_intern|remote",
+        "dedup_key": "acme_swe_intern_remote",
+        "mode": "realtime",
+        "previous_notifications": [
+          {"mode": "realtime", "sent_at": "2026-03-13T09:00:00Z", "score": 0.84}
+        ],
+        "current_score": 0.85
+      },
+      "expected_should_send": false,
+      "expected_reason": "same_mode_duplicate",
+      "notes": "Same job and mode should suppress repeat sends."
+    },
+    {
+      "fixture_id": "DEDUP-002",
+      "category": "same_job_realtime_then_digest",
+      "dedup_snapshot": {
+        "job_id": "job-602",
+        "canonical_identity": "orbit|ml_intern|sf",
+        "dedup_key": "orbit_ml_intern_sf",
+        "mode": "digest",
+        "previous_notifications": [
+          {"mode": "realtime", "sent_at": "2026-03-13T08:40:00Z", "score": 0.83}
+        ],
+        "current_score": 0.74
+      },
+      "expected_should_send": true,
+      "expected_reason": "mode_transition_allowed",
+      "notes": "Digest follow-up after realtime may be allowed by policy."
+    },
+    {
+      "fixture_id": "DEDUP-003",
+      "category": "same_job_reextract_rescore",
+      "dedup_snapshot": {
+        "job_id": "job-603",
+        "canonical_identity": "vertex|backend_new_grad|nyc",
+        "dedup_key": "vertex_backend_new_grad_nyc",
+        "mode": "realtime",
+        "previous_notifications": [
+          {"mode": "realtime", "sent_at": "2026-03-13T07:20:00Z", "score": 0.66}
+        ],
+        "current_score": 0.87,
+        "reextract_version": "0.4"
+      },
+      "expected_should_send": true,
+      "expected_reason": "material_score_change",
+      "notes": "Re-score with significant score jump should be eligible to resend."
+    },
+    {
+      "fixture_id": "DEDUP-004",
+      "category": "content_changed_identity_same",
+      "dedup_snapshot": {
+        "job_id": "job-604",
+        "canonical_identity": "lambda|systems_intern|austin",
+        "dedup_key": "lambda_systems_intern_austin",
+        "mode": "digest",
+        "previous_notifications": [
+          {"mode": "digest", "sent_at": "2026-03-12T20:00:00Z", "score": 0.61}
+        ],
+        "current_score": 0.63,
+        "content_hash_changed": true
+      },
+      "expected_should_send": false,
+      "expected_reason": "identity_stable_minor_delta",
+      "notes": "Content changes alone should not force resend when canonical identity is stable."
+    },
+    {
+      "fixture_id": "DEDUP-005",
+      "category": "cooldown_window_active",
+      "dedup_snapshot": {
+        "job_id": "job-605",
+        "canonical_identity": "nova|data_intern|remote",
+        "dedup_key": "nova_data_intern_remote",
+        "mode": "realtime",
+        "previous_notifications": [
+          {"mode": "realtime", "sent_at": "2026-03-13T15:00:00Z", "score": 0.79}
+        ],
+        "current_score": 0.81,
+        "cooldown_seconds": 21600,
+        "elapsed_seconds": 1800
+      },
+      "expected_should_send": false,
+      "expected_reason": "cooldown_window",
+      "notes": "Cooldown should suppress sends until window expires."
+    },
+    {
+      "fixture_id": "DEDUP-006",
+      "category": "cooldown_window_expired",
+      "dedup_snapshot": {
+        "job_id": "job-606",
+        "canonical_identity": "zenith|ml_intern|seattle",
+        "dedup_key": "zenith_ml_intern_seattle",
+        "mode": "realtime",
+        "previous_notifications": [
+          {"mode": "realtime", "sent_at": "2026-03-12T09:00:00Z", "score": 0.75}
+        ],
+        "current_score": 0.8,
+        "cooldown_seconds": 21600,
+        "elapsed_seconds": 90000
+      },
+      "expected_should_send": true,
+      "expected_reason": "cooldown_expired",
+      "notes": "After cooldown expiry, resend can proceed based on policy."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "pack_id": "final_regression_freeze_pack",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "purpose": "Acceptance-oriented regression freeze pack for demo-safe validation.",
+  "domains": [
+    {
+      "domain": "import_normalization",
+      "representative_fixtures": [
+        "fixtures/import_cases/import_normalization_regression_cases.json"
+      ],
+      "representative_tests": [
+        "tests/regression/test_import_normalization_regression_fixtures.py"
+      ],
+      "representative_docs": [
+        "docs/qa/final_regression_freeze.md"
+      ]
+    },
+    {
+      "domain": "sponsor_detection",
+      "representative_fixtures": [
+        "fixtures/sponsor_cases/sponsor_benchmark_cases.json",
+        "fixtures/sponsor_cases/jd_regression_cases.json"
+      ],
+      "representative_tests": [
+        "tests/regression/test_sponsor_benchmark_fixtures.py",
+        "tests/regression/test_sponsor_regression_fixtures.py"
+      ],
+      "representative_docs": [
+        "docs/testing/sponsor_benchmark_guide.md"
+      ]
+    },
+    {
+      "domain": "extraction_output",
+      "representative_fixtures": [
+        "fixtures/extraction_cases/extraction_contract_cases.json",
+        "fixtures/extraction_cases/extraction_regression_cases.json"
+      ],
+      "representative_tests": [
+        "tests/contracts/test_extraction_output_contracts.py",
+        "tests/regression/test_extraction_regression_fixtures.py"
+      ],
+      "representative_docs": [
+        "docs/testing/extraction_regression_guide.md"
+      ]
+    },
+    {
+      "domain": "score_classification",
+      "representative_fixtures": [
+        "fixtures/scoring_cases/scoring_contract_cases.json",
+        "fixtures/scoring_cases/scoring_regression_cases.json",
+        "fixtures/scoring_cases/classification_boundary_cases.json"
+      ],
+      "representative_tests": [
+        "tests/contracts/test_score_classification_contracts.py",
+        "tests/regression/test_scoring_regression_fixtures.py",
+        "tests/regression/test_classification_boundary_cases.py"
+      ],
+      "representative_docs": [
+        "docs/testing/scoring_regression_guide.md",
+        "docs/testing/classification_boundary_guide.md"
+      ]
+    },
+    {
+      "domain": "resume_routing",
+      "representative_fixtures": [
+        "fixtures/scoring_cases/resume_routing_validation_cases.json",
+        "fixtures/scoring_cases/resume_route_payload_contract_cases.json"
+      ],
+      "representative_tests": [
+        "tests/regression/test_resume_routing_validation_fixtures.py",
+        "tests/contracts/test_resume_route_payload_contracts.py"
+      ],
+      "representative_docs": [
+        "docs/testing/resume_routing_validation_guide.md"
+      ]
+    },
+    {
+      "domain": "notifications_digest",
+      "representative_fixtures": [
+        "fixtures/notification_cases/notification_regression_cases.json",
+        "fixtures/notification_cases/digest_regression_cases.json",
+        "fixtures/notification_cases/dedup_boundary_cases.json"
+      ],
+      "representative_tests": [
+        "tests/regression/test_notification_regression_fixtures.py",
+        "tests/regression/test_digest_regression_fixtures.py",
+        "tests/regression/test_dedup_boundary_cases.py"
+      ],
+      "representative_docs": [
+        "docs/testing/notification_regression_guide.md",
+        "docs/testing/digest_validation_guide.md",
+        "docs/testing/dedup_boundary_guide.md"
+      ]
+    },
+    {
+      "domain": "feedback_events",
+      "representative_fixtures": [
+        "fixtures/notification_cases/feedback_event_validation_cases.json"
+      ],
+      "representative_tests": [
+        "tests/regression/test_feedback_event_validation_fixtures.py",
+        "tests/contracts/test_notification_feedback_contracts.py"
+      ],
+      "representative_docs": [
+        "docs/testing/feedback_event_validation_guide.md"
+      ]
+    },
+    {
+      "domain": "export_archive_readiness",
+      "representative_fixtures": [
+        "fixtures/export_cases/export_archive_contract_cases.json",
+        "fixtures/export_cases/ownership_readiness_sanity_cases.json",
+        "fixtures/export_cases/config_boundary_validation_cases.json"
+      ],
+      "representative_tests": [
+        "tests/contracts/test_export_archive_contracts.py",
+        "tests/regression/test_export_archive_fixtures.py",
+        "tests/unit/test_export_archive_validation_helpers.py"
+      ],
+      "representative_docs": [
+        "docs/qa/export_validation.md",
+        "docs/qa/archive_contract_matrix.md",
+        "docs/qa/ownership_readiness_sanity.md",
+        "docs/qa/config_boundary_validation.md"
+      ]
+    }
+  ],
+  "run_profile": {
+    "recommended_command": "pytest -q tests/contracts tests/regression tests/unit",
+    "notes": "Designed to be deterministic and acceptance-oriented."
+  },
+  "acceptance_artifacts": {
+    "fixtures": [
+      "fixtures/qa/final_acceptance_matrix.json",
+      "fixtures/qa/qa_signoff_summary.json",
+      "fixtures/qa/known_risks_catalog.json",
+      "fixtures/qa/demo_safe_scenario_pack.json",
+      "fixtures/qa/final_contract_validation_pass.json",
+      "fixtures/export_cases/export_archive_contract_cases.json",
+      "fixtures/export_cases/ownership_readiness_sanity_cases.json",
+      "fixtures/export_cases/config_boundary_validation_cases.json"
+    ],
+    "docs": [
+      "docs/qa/final_acceptance_matrix.md",
+      "docs/qa/qa_signoff_summary.md",
+      "docs/qa/known_risks_catalog.md",
+      "docs/qa/demo_safe_scenario_pack.md",
+      "docs/qa/final_contract_validation_pass.md",
+      "docs/qa/export_validation.md",
+      "docs/qa/archive_contract_matrix.md",
+      "docs/qa/ownership_readiness_sanity.md",
+      "docs/qa/config_boundary_validation.md"
+    ],
+    "tests": [
+      "tests/regression/test_final_acceptance_artifacts.py",
+      "tests/contracts/test_export_archive_contracts.py",
+      "tests/regression/test_export_archive_fixtures.py",
+      "tests/unit/test_export_archive_validation_helpers.py"
+    ]
+  }
+}

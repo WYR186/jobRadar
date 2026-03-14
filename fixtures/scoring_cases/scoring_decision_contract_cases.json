@@ -1,0 +1,129 @@
+{
+  "fixture_set": "scoring_decision_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "DEC-001",
+      "title": "Valid qualified decision payload",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "Qualified",
+        "total_score": 0.86,
+        "best_resume_id": "resume-ml",
+        "explanations": [
+          "Sponsor policy is supportive for international candidates.",
+          "Technical fit aligns with required ML pipeline skills."
+        ],
+        "route_scores": [
+          {"resume_id": "resume-ml", "resume_variant": "ml", "score": 0.9, "active": true},
+          {"resume_id": "resume-swe", "resume_variant": "swe", "score": 0.79, "active": true}
+        ],
+        "red_flags": []
+      },
+      "notes": "Uses title-case label to verify normalization."
+    },
+    {
+      "fixture_id": "DEC-002",
+      "title": "Valid low chance decision payload",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "low chance",
+        "total_score": 0.28,
+        "best_resume_id": "resume-swe",
+        "explanations": [
+          "Employer explicitly denies sponsorship.",
+          "Eligibility restrictions outweigh technical fit."
+        ],
+        "route_scores": [
+          {"resume_id": "resume-swe", "resume_variant": "swe", "score": 0.72, "active": true},
+          {"resume_id": "resume-ml", "resume_variant": "ml", "score": 0.64, "active": true}
+        ],
+        "red_flags": [
+          {"code": "no_sponsorship", "severity": "high", "message": "No current or future sponsorship."}
+        ]
+      },
+      "notes": "Low chance requires structured red flags."
+    },
+    {
+      "fixture_id": "DEC-003",
+      "title": "Invalid class label",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "promising",
+        "total_score": 0.8,
+        "best_resume_id": "resume-swe",
+        "explanations": ["Looks strong overall."],
+        "route_scores": [
+          {"resume_id": "resume-swe", "resume_variant": "swe", "score": 0.8, "active": true}
+        ],
+        "red_flags": []
+      },
+      "notes": "Should fail label enum validation."
+    },
+    {
+      "fixture_id": "DEC-004",
+      "title": "Invalid route list structure",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "stretch",
+        "total_score": 0.58,
+        "best_resume_id": "resume-data",
+        "explanations": ["Moderate fit."],
+        "route_scores": [
+          {"resume_id": "resume-data", "resume_variant": "data", "active": true},
+          {"resume_id": "resume-ml", "resume_variant": "ml", "score": 0.53, "active": true}
+        ],
+        "red_flags": []
+      },
+      "notes": "Missing score in first route entry should fail."
+    },
+    {
+      "fixture_id": "DEC-005",
+      "title": "Invalid low chance without red flags",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "low_chance",
+        "total_score": 0.33,
+        "best_resume_id": "resume-swe",
+        "explanations": ["Eligibility appears poor."],
+        "route_scores": [
+          {"resume_id": "resume-swe", "resume_variant": "swe", "score": 0.72, "active": true}
+        ],
+        "red_flags": []
+      },
+      "notes": "Low chance should include explicit red-flag payload."
+    },
+    {
+      "fixture_id": "DEC-PLACEHOLDER-001",
+      "title": "Placeholder for future structured explanation objects",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.1",
+        "class_label": "stretch",
+        "total_score": 0.55,
+        "best_resume_id": "resume-swe",
+        "explanations": ["Current assumption: free-text explanations remain supported."],
+        "route_scores": [
+          {"resume_id": "resume-swe", "resume_variant": "swe", "score": 0.6, "active": true},
+          {"resume_id": "resume-ml", "resume_variant": "ml", "score": 0.58, "active": true}
+        ],
+        "red_flags": [
+          {"code": "ambiguous_authorization", "severity": "medium", "message": "Sponsor policy is unclear."}
+        ]
+      },
+      "notes": "waiting on shared contract freeze for explanation object schema."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "pack_id": "boundary_cases_pack",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "categories": [
+    {
+      "category": "sponsor_unclear_boundary",
+      "cases": [
+        {"fixture_file": "fixtures/sponsor_cases/sponsor_benchmark_cases.json", "fixture_id": "SPON-B006"},
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B005"}
+      ]
+    },
+    {
+      "category": "qualified_vs_stretch_boundary",
+      "cases": [
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B001"},
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B002"}
+      ]
+    },
+    {
+      "category": "stretch_vs_low_chance_boundary",
+      "cases": [
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B003"},
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B004"}
+      ]
+    },
+    {
+      "category": "high_fit_low_eligibility",
+      "cases": [
+        {"fixture_file": "fixtures/scoring_cases/scoring_regression_cases.json", "fixture_id": "SCR-R005"},
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B007"}
+      ]
+    },
+    {
+      "category": "low_fit_acceptable_eligibility",
+      "cases": [
+        {"fixture_file": "fixtures/scoring_cases/scoring_regression_cases.json", "fixture_id": "SCR-R006"},
+        {"fixture_file": "fixtures/scoring_cases/classification_boundary_cases.json", "fixture_id": "CLS-B009"}
+      ]
+    },
+    {
+      "category": "best_resume_close_call",
+      "cases": [
+        {"fixture_file": "fixtures/scoring_cases/scoring_regression_cases.json", "fixture_id": "SCR-R009"},
+        {"fixture_file": "fixtures/scoring_cases/resume_routing_validation_cases.json", "fixture_id": "ROUTE-006"}
+      ]
+    },
+    {
+      "category": "duplicate_notification_edge",
+      "cases": [
+        {"fixture_file": "fixtures/notification_cases/dedup_boundary_cases.json", "fixture_id": "DEDUP-001"},
+        {"fixture_file": "fixtures/notification_cases/dedup_boundary_cases.json", "fixture_id": "DEDUP-005"}
+      ]
+    },
+    {
+      "category": "invalid_partial_payload",
+      "cases": [
+        {"fixture_file": "fixtures/notification_cases/notification_regression_cases.json", "fixture_id": "NOTIF-R008"},
+        {"fixture_file": "fixtures/notification_cases/notification_payload_contract_cases.json", "fixture_id": "NPAY-002"}
+      ]
+    },
+    {
+      "category": "feedback_illegal_event",
+      "cases": [
+        {"fixture_file": "fixtures/notification_cases/feedback_event_validation_cases.json", "fixture_id": "FDBK-003"},
+        {"fixture_file": "fixtures/notification_cases/feedback_event_validation_cases.json", "fixture_id": "FDBK-008"}
+      ]
+    }
+  ]
+}

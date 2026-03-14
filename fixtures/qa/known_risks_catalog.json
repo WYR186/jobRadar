@@ -1,0 +1,73 @@
+{
+  "catalog_id": "known_risks_catalog",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "category": "heuristic_heavy_behavior",
+      "severity": "medium",
+      "impact": "Extraction confidence and sponsor interpretation may vary for vague JD language.",
+      "regression_guard": [
+        "fixtures/extraction_cases/extraction_regression_cases.json",
+        "tests/regression/test_extraction_regression_fixtures.py"
+      ],
+      "demo_guidance": "Prefer explicit, structured JD excerpts in live demo."
+    },
+    {
+      "risk_id": "RISK-002",
+      "category": "sponsor_false_positive_false_negative",
+      "severity": "high",
+      "impact": "Legal/compliance wording can be misread as hard denial or soft support.",
+      "regression_guard": [
+        "fixtures/sponsor_cases/sponsor_benchmark_cases.json",
+        "tests/regression/test_sponsor_benchmark_fixtures.py"
+      ],
+      "demo_guidance": "Use explicit denial/support examples; label ambiguous outcomes as manual-check required."
+    },
+    {
+      "risk_id": "RISK-003",
+      "category": "classification_edge_instability",
+      "severity": "high",
+      "impact": "Minor scoring shifts can flip Qualified/Stretch or Stretch/Low Chance labels.",
+      "regression_guard": [
+        "fixtures/scoring_cases/classification_boundary_cases.json",
+        "tests/regression/test_classification_boundary_cases.py"
+      ],
+      "demo_guidance": "Use non-boundary examples for core storytelling."
+    },
+    {
+      "risk_id": "RISK-004",
+      "category": "notification_dedup_edges",
+      "severity": "medium",
+      "impact": "Rescore/reextract timing can create duplicate-send pressure without strict identity handling.",
+      "regression_guard": [
+        "fixtures/notification_cases/dedup_boundary_cases.json",
+        "tests/regression/test_dedup_boundary_cases.py"
+      ],
+      "demo_guidance": "Demo same-job dedup suppression case explicitly."
+    },
+    {
+      "risk_id": "RISK-005",
+      "category": "placeholder_heavy_paths",
+      "severity": "medium",
+      "impact": "QA-layer payload contracts may drift from future shared schemas if not frozen.",
+      "regression_guard": [
+        "tests/contracts/test_notification_feedback_contracts.py",
+        "tests/contracts/test_resume_route_payload_contracts.py"
+      ],
+      "demo_guidance": "Clearly mark QA-layer contracts as provisional."
+    },
+    {
+      "risk_id": "RISK-006",
+      "category": "contract_field_sensitivity",
+      "severity": "medium",
+      "impact": "Version and enum changes in shared schemas can break compatibility fixtures.",
+      "regression_guard": [
+        "core/utils/validators/contract_validators.py",
+        "tests/contracts/test_schema_contract_validators.py"
+      ],
+      "demo_guidance": "Run contract suite before demo and present version labels."
+    }
+  ]
+}

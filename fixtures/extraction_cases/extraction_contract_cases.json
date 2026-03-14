@@ -1,0 +1,146 @@
+{
+  "fixture_set": "extraction_contract_cases",
+  "version": "0.2.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "EXT-001",
+      "title": "Valid extraction with explicit denial evidence",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "2.0",
+        "extractor_version": "0.1",
+        "job_id": "job-001",
+        "sponsorship_status": "denied",
+        "sponsorship_confidence": 0.98,
+        "sponsorship_notes": "JD states no sponsorship now or in the future.",
+        "tech_stack": [
+          "python",
+          "kubernetes"
+        ],
+        "domains": [
+          "systems"
+        ],
+        "level": "entry",
+        "job_type": "new_grad",
+        "required_skills": [
+          "python",
+          "sql"
+        ],
+        "preferred_skills": [
+          "aws"
+        ],
+        "min_experience_years": 0,
+        "extraction_method": "rule_based",
+        "raw_signals": {
+          "matched_signal_types": [
+            "visa_denial"
+          ],
+          "evidence_spans": [
+            {
+              "start": 14,
+              "end": 52,
+              "text": "will not provide visa sponsorship",
+              "signal_type": "visa_denial",
+              "confidence": 0.97,
+              "notes": "Hard rejection phrase"
+            }
+          ],
+          "explanations": [
+            "Employer explicitly denies sponsorship."
+          ]
+        }
+      },
+      "notes": "Baseline contract case with sponsor evidence spans."
+    },
+    {
+      "fixture_id": "EXT-002",
+      "title": "Valid extraction with ambiguous authorization evidence",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "2.0",
+        "extractor_version": "0.1",
+        "job_id": "job-002",
+        "sponsorship_status": "unknown",
+        "sponsorship_confidence": 0.52,
+        "sponsorship_notes": "Authorization language present but no explicit sponsorship policy.",
+        "tech_stack": [
+          "python"
+        ],
+        "domains": [
+          "swe"
+        ],
+        "level": "intern",
+        "job_type": "intern",
+        "required_skills": [
+          "python"
+        ],
+        "preferred_skills": [],
+        "min_experience_years": 0,
+        "extraction_method": "hybrid",
+        "raw_signals": {
+          "matched_signal_types": [
+            "authorization_generic",
+            "i9_compliance_signal"
+          ],
+          "evidence_spans": [
+            {
+              "start": 0,
+              "end": 33,
+              "text": "Applicants must be eligible to work",
+              "signal_type": "authorization_generic",
+              "confidence": 0.56
+            }
+          ]
+        }
+      },
+      "notes": "Ambiguous sponsor stance should remain schema-valid."
+    },
+    {
+      "fixture_id": "EXT-003",
+      "title": "Invalid extraction due to malformed evidence span",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "2.0",
+        "extractor_version": "0.1",
+        "job_id": "job-003",
+        "sponsorship_status": "unknown",
+        "sponsorship_confidence": 0.45,
+        "extraction_method": "rule_based",
+        "raw_signals": {
+          "matched_signal_types": [
+            "authorization_generic"
+          ],
+          "evidence_spans": [
+            {
+              "start": 21,
+              "end": 10,
+              "text": "bad span",
+              "signal_type": "authorization_generic"
+            }
+          ]
+        }
+      },
+      "notes": "Span end before start should fail sponsor evidence validation."
+    },
+    {
+      "fixture_id": "EXT-PLACEHOLDER-001",
+      "title": "Placeholder: richer evidence-linking contract",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "2.0",
+        "extractor_version": "0.1",
+        "job_id": "job-placeholder",
+        "sponsorship_status": "unknown",
+        "sponsorship_confidence": 0.5,
+        "extraction_method": "hybrid",
+        "raw_signals": {
+          "matched_signal_types": [
+            "policy_variability"
+          ]
+        }
+      },
+      "notes": "waiting on shared contract freeze: evidence span anchoring and provenance fields are not yet frozen."
+    }
+  ]
+}

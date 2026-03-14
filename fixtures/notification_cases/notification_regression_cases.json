@@ -1,0 +1,183 @@
+{
+  "fixture_set": "notification_regression_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "NOTIF-R001",
+      "category": "qualified_realtime",
+      "decision_snapshot": {
+        "job_id": "job-001",
+        "class_label": "qualified",
+        "total_score": 0.88,
+        "sponsorship_status": "confirmed",
+        "red_flags": [],
+        "top_reasons": ["Strong skill fit", "Sponsor support is explicit"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.65,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "realtime",
+      "expected_should_send": true,
+      "expected_reason": "qualified_high_signal",
+      "notes": "Qualified high-score jobs should trigger realtime notifications."
+    },
+    {
+      "fixture_id": "NOTIF-R002",
+      "category": "stretch_digest",
+      "decision_snapshot": {
+        "job_id": "job-002",
+        "class_label": "stretch",
+        "total_score": 0.62,
+        "sponsorship_status": "unknown",
+        "red_flags": ["ambiguous_authorization"],
+        "top_reasons": ["Tech fit is moderate", "Sponsor policy unclear"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.7,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "digest",
+      "expected_should_send": true,
+      "expected_reason": "stretch_digest_bucket",
+      "notes": "Stretch jobs should be batched in digest when realtime threshold is not met."
+    },
+    {
+      "fixture_id": "NOTIF-R003",
+      "category": "low_chance_suppressed",
+      "decision_snapshot": {
+        "job_id": "job-003",
+        "class_label": "low_chance",
+        "total_score": 0.29,
+        "sponsorship_status": "denied",
+        "red_flags": ["no_sponsorship"],
+        "top_reasons": ["Explicit no sponsorship"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.55,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "none",
+      "expected_should_send": false,
+      "expected_reason": "low_chance_suppressed",
+      "notes": "Low chance jobs should not produce user-facing pushes."
+    },
+    {
+      "fixture_id": "NOTIF-R004",
+      "category": "sponsor_unclear_boundary",
+      "decision_snapshot": {
+        "job_id": "job-004",
+        "class_label": "stretch",
+        "total_score": 0.66,
+        "sponsorship_status": "unknown",
+        "red_flags": ["ambiguous_authorization"],
+        "top_reasons": ["Strong backend overlap", "Authorization language ambiguous"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.65,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "digest",
+      "expected_should_send": true,
+      "expected_reason": "sponsor_unclear_boundary",
+      "notes": "Borderline sponsor uncertainty should avoid realtime until clarified."
+    },
+    {
+      "fixture_id": "NOTIF-R005",
+      "category": "high_score_high_risk_boundary",
+      "decision_snapshot": {
+        "job_id": "job-005",
+        "class_label": "low_chance",
+        "total_score": 0.79,
+        "sponsorship_status": "denied",
+        "red_flags": ["clearance_required", "export_control_restriction"],
+        "top_reasons": ["High technical fit", "Eligibility restrictions block application"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.65,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "none",
+      "expected_should_send": false,
+      "expected_reason": "eligibility_risk_override",
+      "notes": "High score should not bypass hard eligibility risks."
+    },
+    {
+      "fixture_id": "NOTIF-R006",
+      "category": "rescore_duplicate_suppression",
+      "decision_snapshot": {
+        "job_id": "job-006",
+        "class_label": "qualified",
+        "total_score": 0.82,
+        "sponsorship_status": "likely",
+        "red_flags": [],
+        "top_reasons": ["Strong fit"]
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.7,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true,
+        "dedup": {
+          "last_notification_mode": "realtime",
+          "already_sent": true
+        }
+      },
+      "expected_notification_mode": "realtime",
+      "expected_should_send": false,
+      "expected_reason": "dedup_same_job_same_mode",
+      "notes": "Re-score should not resend same-mode realtime notification."
+    },
+    {
+      "fixture_id": "NOTIF-R007",
+      "category": "job_status_change_route_shift",
+      "decision_snapshot": {
+        "job_id": "job-007",
+        "class_label": "stretch",
+        "total_score": 0.61,
+        "sponsorship_status": "unknown",
+        "red_flags": ["missing_sponsorship_info"],
+        "top_reasons": ["Role still viable"],
+        "previous_snapshot": {
+          "class_label": "qualified",
+          "mode": "realtime"
+        }
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.7,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "digest",
+      "expected_should_send": true,
+      "expected_reason": "status_changed_route_update",
+      "notes": "Route should shift from realtime to digest after confidence/label downgrade."
+    },
+    {
+      "fixture_id": "NOTIF-R008",
+      "category": "missing_required_fields_safe_fail",
+      "decision_snapshot": {
+        "job_id": "",
+        "class_label": "qualified",
+        "total_score": 0.85,
+        "sponsorship_status": "confirmed",
+        "red_flags": [],
+        "top_reasons": []
+      },
+      "preferences_snapshot": {
+        "notify_above_score": 0.65,
+        "realtime_labels": ["qualified"],
+        "digest_enabled": true
+      },
+      "expected_notification_mode": "skip",
+      "expected_should_send": false,
+      "expected_reason": "safe_fail_missing_critical_fields",
+      "notes": "Routing should fail safely when required fields are missing."
+    }
+  ]
+}

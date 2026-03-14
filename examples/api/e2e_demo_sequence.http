@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:8000
+@jobId = REPLACE_WITH_JOB_ID
+@resumeId = REPLACE_WITH_RESUME_ID
+
+### 1) Import job (text)
+POST {{baseUrl}}/jobs/import/text
+Content-Type: application/json
+
+< ../seed/jobs/import_text_swe_intern.json
+
+### 2) View job detail (includes extraction flag)
+GET {{baseUrl}}/jobs/{{jobId}}
+Accept: application/json
+
+### 3) Upload resume candidate
+POST {{baseUrl}}/resumes/upload
+Content-Type: multipart/form-data; boundary=E2EFlowBoundary
+
+--E2EFlowBoundary
+Content-Disposition: form-data; name="variant"
+
+swe
+--E2EFlowBoundary
+Content-Disposition: form-data; name="file"; filename="resume_swe_sample.txt"
+Content-Type: text/plain
+
+< ../seed/files/resume_swe_sample.txt
+--E2EFlowBoundary--
+
+### 4) List resumes
+GET {{baseUrl}}/resumes
+Accept: application/json
+
+### 5) Patch preferences for scoring/notification policy
+PATCH {{baseUrl}}/preferences
+Content-Type: application/json
+
+< ../seed/preferences/preferences_patch_default_focus.json
+
+### 6) [Placeholder] View extraction result
+# No extraction GET endpoint in current branch.
+# Fallback: use GET /jobs/{jobId} -> has_extraction
+
+### 7) [Placeholder] View score + class label
+# No score GET endpoint in current branch.
+# Fallback snapshot: ../snapshots/score_result.placeholder.snapshot.json
+
+### 8) [Placeholder] View notification/digest
+# No notification/digest endpoint in current branch.
+# Fallback template: ../seed/notifications/digest_expected_example.json
+
+### 9) [Placeholder] Record feedback action
+# No feedback POST endpoint in current branch.
+# Fallback template: ../seed/feedback/feedback_action_applied.json

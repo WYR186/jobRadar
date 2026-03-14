@@ -1,0 +1,117 @@
+{
+  "fixture_set": "classification_boundary_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "CLS-B001",
+      "boundary_category": "qualified_vs_stretch_boundary",
+      "scenario_summary": "Strong technical fit and sponsor-unclear language with no explicit denial.",
+      "raw_text": "Backend intern role requiring Java and distributed systems; eligible to work in U.S. language present without sponsorship statement.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "qualified",
+      "score_hint_band": {"min": 0.62, "max": 0.72},
+      "primary_boundary_signals": ["high_skill_fit", "ambiguous_authorization"],
+      "notes": "Should not become qualified until sponsor certainty improves."
+    },
+    {
+      "fixture_id": "CLS-B002",
+      "boundary_category": "qualified_vs_stretch_boundary",
+      "scenario_summary": "Good fit role with explicit CPT/OPT support and routeable ML resume.",
+      "raw_text": "ML intern role with CPT/OPT support and model deployment requirements.",
+      "expected_label": "qualified",
+      "adjacent_label_risk": "stretch",
+      "score_hint_band": {"min": 0.73, "max": 0.88},
+      "primary_boundary_signals": ["supportive_sponsorship", "strong_domain_fit"],
+      "notes": "Anchor case to keep qualified threshold stable."
+    },
+    {
+      "fixture_id": "CLS-B003",
+      "boundary_category": "stretch_vs_low_chance_boundary",
+      "scenario_summary": "Moderate fit but no explicit sponsor denial; requirements slightly above target.",
+      "raw_text": "New-grad platform role with 2-3 years preferred experience and generic authorization language.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "low_chance",
+      "score_hint_band": {"min": 0.45, "max": 0.6},
+      "primary_boundary_signals": ["partial_fit", "ambiguous_authorization"],
+      "notes": "Guard against dropping ambiguous but still viable roles into low chance."
+    },
+    {
+      "fixture_id": "CLS-B004",
+      "boundary_category": "stretch_vs_low_chance_boundary",
+      "scenario_summary": "Technical fit exists but explicit no-sponsorship policy in JD.",
+      "raw_text": "Strong backend fit role but employer will not sponsor visas now or in the future.",
+      "expected_label": "low_chance",
+      "adjacent_label_risk": "stretch",
+      "score_hint_band": {"min": 0.2, "max": 0.42},
+      "primary_boundary_signals": ["high_skill_fit", "visa_denial"],
+      "notes": "Low chance should dominate due to hard eligibility block."
+    },
+    {
+      "fixture_id": "CLS-B005",
+      "boundary_category": "sponsor_unclear_boundary",
+      "scenario_summary": "Only legal authorization wording is present; no sponsor statement.",
+      "raw_text": "Applicants must be legally authorized to work in the United States.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "low_chance",
+      "score_hint_band": {"min": 0.48, "max": 0.58},
+      "primary_boundary_signals": ["authorization_generic"],
+      "notes": "False-negative guard against treating generic wording as denial."
+    },
+    {
+      "fixture_id": "CLS-B006",
+      "boundary_category": "sponsor_unclear_boundary",
+      "scenario_summary": "Case-by-case sponsorship language with strong skill fit.",
+      "raw_text": "International students are welcome; sponsorship reviewed on a case-by-case basis.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "qualified",
+      "score_hint_band": {"min": 0.6, "max": 0.7},
+      "primary_boundary_signals": ["international_friendly_hint", "policy_variability"],
+      "notes": "Should remain stretch because sponsorship is not guaranteed."
+    },
+    {
+      "fixture_id": "CLS-B007",
+      "boundary_category": "high_tech_fit_low_eligibility_boundary",
+      "scenario_summary": "Excellent ML fit but export-control/citizenship constraints.",
+      "raw_text": "Role requires U.S. citizenship due to export controls and active clearance.",
+      "expected_label": "low_chance",
+      "adjacent_label_risk": "stretch",
+      "score_hint_band": {"min": 0.18, "max": 0.38},
+      "primary_boundary_signals": ["clearance_gate", "export_control_citizenship_gate"],
+      "notes": "High-fit/low-eligibility canonical boundary case."
+    },
+    {
+      "fixture_id": "CLS-B008",
+      "boundary_category": "high_tech_fit_low_eligibility_boundary",
+      "scenario_summary": "Great skill fit with permanent work authorization required.",
+      "raw_text": "Permanent work authorization required despite perfect technical profile.",
+      "expected_label": "low_chance",
+      "adjacent_label_risk": "stretch",
+      "score_hint_band": {"min": 0.22, "max": 0.4},
+      "primary_boundary_signals": ["permanent_authorization_gate", "high_skill_fit"],
+      "notes": "Eligibility gate should dominate ranking."
+    },
+    {
+      "fixture_id": "CLS-B009",
+      "boundary_category": "high_eligibility_weak_fit_boundary",
+      "scenario_summary": "Sponsor policy is supportive but role is embedded-heavy versus ML/SWE resumes.",
+      "raw_text": "Embedded firmware role with C/RTOS requirements; sponsorship available.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "qualified",
+      "score_hint_band": {"min": 0.5, "max": 0.62},
+      "primary_boundary_signals": ["supportive_sponsorship", "weak_skill_fit"],
+      "notes": "Should avoid overpromotion based on eligibility alone."
+    },
+    {
+      "fixture_id": "CLS-B010",
+      "boundary_category": "high_eligibility_weak_fit_boundary",
+      "scenario_summary": "Supportive sponsor posture and moderate fit in transferable backend skills.",
+      "raw_text": "Data platform role with SQL-heavy requirements; sponsorship considered for selected candidates.",
+      "expected_label": "stretch",
+      "adjacent_label_risk": "low_chance",
+      "score_hint_band": {"min": 0.46, "max": 0.57},
+      "primary_boundary_signals": ["partial_support", "partial_fit"],
+      "notes": "Boundary guard between viable stretch and low chance."
+    }
+  ]
+}

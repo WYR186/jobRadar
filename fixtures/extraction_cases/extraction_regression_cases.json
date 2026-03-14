@@ -1,0 +1,188 @@
+{
+  "fixture_set": "extraction_regression_cases",
+  "version": "0.2.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "EXT-R001",
+      "category": "swe_intern",
+      "raw_text": "Software Engineer Intern: build internal developer platform features using Python, TypeScript, and AWS. Required: strong CS fundamentals, data structures, and API development. Preferred: React and observability tooling.",
+      "expected_job_family": "swe",
+      "expected_level": "intern",
+      "expected_required_skills_subset": [
+        "python",
+        "typescript",
+        "api development",
+        "data structures"
+      ],
+      "expected_preferred_skills_subset": [
+        "react",
+        "observability"
+      ],
+      "expected_red_flags": [],
+      "notes": "Baseline SWE intern extraction case."
+    },
+    {
+      "fixture_id": "EXT-R002",
+      "category": "ml_intern",
+      "raw_text": "Machine Learning Intern for recommender systems. Required: Python, PyTorch, experiment tracking, and statistics. Preferred: LLM fine-tuning and distributed training experience.",
+      "expected_job_family": "ml",
+      "expected_level": "intern",
+      "expected_required_skills_subset": [
+        "python",
+        "pytorch",
+        "statistics"
+      ],
+      "expected_preferred_skills_subset": [
+        "llm fine-tuning",
+        "distributed training"
+      ],
+      "expected_red_flags": [],
+      "notes": "Clear ML intern role with required/preferred split."
+    },
+    {
+      "fixture_id": "EXT-R003",
+      "category": "data_role",
+      "raw_text": "Data Analyst (Entry). Required: SQL, dashboarding, KPI tracking, and stakeholder reporting. Preferred: Python scripting and A/B testing experience.",
+      "expected_job_family": "data",
+      "expected_level": "entry",
+      "expected_required_skills_subset": [
+        "sql",
+        "dashboarding",
+        "kpi tracking"
+      ],
+      "expected_preferred_skills_subset": [
+        "python",
+        "a/b testing"
+      ],
+      "expected_red_flags": [],
+      "notes": "Data-centric role with clear analytics requirements."
+    },
+    {
+      "fixture_id": "EXT-R004",
+      "category": "systems_embedded_role",
+      "raw_text": "Embedded Systems Engineer (New Grad). Required: C/C++, Linux debugging, firmware bring-up, and hardware-software integration. Preferred: RTOS and CAN bus knowledge.",
+      "expected_job_family": "systems",
+      "expected_level": "entry",
+      "expected_required_skills_subset": [
+        "c/c++",
+        "linux debugging",
+        "firmware"
+      ],
+      "expected_preferred_skills_subset": [
+        "rtos",
+        "can bus"
+      ],
+      "expected_red_flags": [],
+      "notes": "Systems/embedded leaning case for role-family inference."
+    },
+    {
+      "fixture_id": "EXT-R005",
+      "category": "high_bar_experienced_role",
+      "raw_text": "Senior Staff Software Engineer. Requires 10+ years building distributed systems, prior ownership of org-level architecture, and deep cloud reliability expertise.",
+      "expected_job_family": "swe",
+      "expected_level": "senior",
+      "expected_required_skills_subset": [
+        "distributed systems",
+        "cloud reliability",
+        "architecture ownership"
+      ],
+      "expected_preferred_skills_subset": [],
+      "expected_red_flags": [
+        "not_intern_or_new_grad_target"
+      ],
+      "notes": "Helps QA filter out high-bar experienced roles."
+    },
+    {
+      "fixture_id": "EXT-R006",
+      "category": "vague_low_quality_recruiter_post",
+      "raw_text": "Urgent hiring! Rockstar engineer needed ASAP for dynamic environment. Must be passionate and hardworking. Great communication is a must.",
+      "expected_job_family": "unknown",
+      "expected_level": "unknown",
+      "expected_required_skills_subset": [
+        "communication"
+      ],
+      "expected_preferred_skills_subset": [],
+      "expected_red_flags": [
+        "low_signal_jd",
+        "recruiter_style_text"
+      ],
+      "notes": "Low-information post for extraction robustness."
+    },
+    {
+      "fixture_id": "EXT-R007",
+      "category": "role_family_hard_to_infer",
+      "raw_text": "Technical Program Associate supporting cross-functional product execution, tooling rollouts, and analytics-driven planning with engineering and design teams.",
+      "expected_job_family": "unknown",
+      "expected_level": "entry",
+      "expected_required_skills_subset": [
+        "cross-functional collaboration",
+        "planning"
+      ],
+      "expected_preferred_skills_subset": [
+        "analytics"
+      ],
+      "expected_red_flags": [
+        "role_family_ambiguous"
+      ],
+      "notes": "Hard boundary case between PM/ops/analytics functions."
+    },
+    {
+      "fixture_id": "EXT-R008",
+      "category": "preferred_vs_required_distinction",
+      "raw_text": "Backend Engineer Intern. Required: Java, REST API design, and relational databases. Preferred: Kafka, Kubernetes, and Terraform.",
+      "expected_job_family": "swe",
+      "expected_level": "intern",
+      "expected_required_skills_subset": [
+        "java",
+        "rest api",
+        "relational databases"
+      ],
+      "expected_preferred_skills_subset": [
+        "kafka",
+        "kubernetes",
+        "terraform"
+      ],
+      "expected_red_flags": [],
+      "notes": "Directly tests required/preferred split extraction."
+    },
+    {
+      "fixture_id": "EXT-R009",
+      "category": "strong_red_flag_case",
+      "raw_text": "Software Engineer Intern. Requires 7+ years of production experience, prior team leadership, and active security clearance.",
+      "expected_job_family": "swe",
+      "expected_level": "intern",
+      "expected_required_skills_subset": [
+        "production experience",
+        "team leadership"
+      ],
+      "expected_preferred_skills_subset": [],
+      "expected_red_flags": [
+        "intern_title_mismatch",
+        "unrealistic_experience_requirements",
+        "clearance_required"
+      ],
+      "notes": "Red-flag-heavy case for quality controls."
+    },
+    {
+      "fixture_id": "EXT-R010",
+      "category": "ml_data_borderline_case",
+      "raw_text": "Applied AI Data Engineer Intern. Required: SQL, Python, feature engineering, and model monitoring dashboards. Preferred: Spark and MLOps workflows.",
+      "expected_job_family": "ml",
+      "expected_level": "intern",
+      "expected_required_skills_subset": [
+        "sql",
+        "python",
+        "feature engineering"
+      ],
+      "expected_preferred_skills_subset": [
+        "spark",
+        "mlops"
+      ],
+      "expected_red_flags": [
+        "family_boundary_ml_data"
+      ],
+      "notes": "Borderline ML/Data role to test family inference consistency."
+    }
+  ]
+}

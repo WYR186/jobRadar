@@ -1,0 +1,124 @@
+{
+  "fixture_set": "digest_regression_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "DIG-R001",
+      "category": "qualified_stretch_mixed_sort",
+      "digest_input": {
+        "digest_date": "2026-03-13",
+        "channel": "console",
+        "items": [
+          {
+            "job_id": "job-101",
+            "title": "ML Intern",
+            "company": "Orbit Labs",
+            "class_label": "qualified",
+            "total_score": 0.86,
+            "sponsorship_status": "confirmed",
+            "recommended_resume": "resume-ml",
+            "key_reasons": ["Strong skill fit", "Sponsor support"]
+          },
+          {
+            "job_id": "job-102",
+            "title": "Backend Intern",
+            "company": "Edge Systems",
+            "class_label": "stretch",
+            "total_score": 0.64,
+            "sponsorship_status": "unknown",
+            "recommended_resume": "resume-swe",
+            "key_reasons": ["Good backend fit", "Sponsor unclear"]
+          }
+        ]
+      },
+      "expected_item_order": ["job-101", "job-102"],
+      "expected_item_count": 2,
+      "expected_contains_sponsor_risk": true,
+      "expected_contains_best_resume": true,
+      "expected_contains_top_reasons": true,
+      "notes": "Digest should sort by score descending with mixed qualified/stretch items."
+    },
+    {
+      "fixture_id": "DIG-R002",
+      "category": "digest_truncation_logic",
+      "digest_input": {
+        "digest_date": "2026-03-13",
+        "channel": "email",
+        "max_items": 3,
+        "items": [
+          {"job_id": "job-201", "title": "A", "company": "C1", "class_label": "qualified", "total_score": 0.91, "sponsorship_status": "likely", "recommended_resume": "resume-swe", "key_reasons": ["r1"]},
+          {"job_id": "job-202", "title": "B", "company": "C2", "class_label": "qualified", "total_score": 0.88, "sponsorship_status": "unknown", "recommended_resume": "resume-ml", "key_reasons": ["r2"]},
+          {"job_id": "job-203", "title": "C", "company": "C3", "class_label": "stretch", "total_score": 0.76, "sponsorship_status": "unknown", "recommended_resume": "resume-data", "key_reasons": ["r3"]},
+          {"job_id": "job-204", "title": "D", "company": "C4", "class_label": "stretch", "total_score": 0.7, "sponsorship_status": "unknown", "recommended_resume": "resume-systems", "key_reasons": ["r4"]}
+        ]
+      },
+      "expected_item_order": ["job-201", "job-202", "job-203"],
+      "expected_item_count": 3,
+      "expected_contains_sponsor_risk": true,
+      "expected_contains_best_resume": true,
+      "expected_contains_top_reasons": true,
+      "notes": "Digest should enforce deterministic truncation by max_items."
+    },
+    {
+      "fixture_id": "DIG-R003",
+      "category": "sponsor_risk_display",
+      "digest_input": {
+        "digest_date": "2026-03-13",
+        "channel": "console",
+        "items": [
+          {
+            "job_id": "job-301",
+            "title": "Applied ML Engineer",
+            "company": "DefenseAI",
+            "class_label": "low_chance",
+            "total_score": 0.4,
+            "sponsorship_status": "denied",
+            "recommended_resume": "resume-ml",
+            "key_reasons": ["High technical fit", "Eligibility blocked"],
+            "red_flags": ["clearance_required", "export_control_restriction"]
+          }
+        ]
+      },
+      "expected_item_order": ["job-301"],
+      "expected_item_count": 1,
+      "expected_contains_sponsor_risk": true,
+      "expected_contains_best_resume": true,
+      "expected_contains_top_reasons": true,
+      "notes": "Digest item should retain explicit sponsor risk markers."
+    },
+    {
+      "fixture_id": "DIG-R004",
+      "category": "duplicate_item_suppression",
+      "digest_input": {
+        "digest_date": "2026-03-13",
+        "channel": "slack",
+        "items": [
+          {"job_id": "job-401", "title": "SWE Intern", "company": "Acme", "class_label": "qualified", "total_score": 0.83, "sponsorship_status": "likely", "recommended_resume": "resume-swe", "key_reasons": ["fit"]},
+          {"job_id": "job-401", "title": "SWE Intern", "company": "Acme", "class_label": "qualified", "total_score": 0.82, "sponsorship_status": "likely", "recommended_resume": "resume-swe", "key_reasons": ["fit"]}
+        ]
+      },
+      "expected_item_order": ["job-401"],
+      "expected_item_count": 1,
+      "expected_contains_sponsor_risk": false,
+      "expected_contains_best_resume": true,
+      "expected_contains_top_reasons": true,
+      "notes": "Digest pipeline should suppress duplicate job entries."
+    },
+    {
+      "fixture_id": "DIG-R005",
+      "category": "empty_digest_case",
+      "digest_input": {
+        "digest_date": "2026-03-13",
+        "channel": "console",
+        "items": []
+      },
+      "expected_item_order": [],
+      "expected_item_count": 0,
+      "expected_contains_sponsor_risk": false,
+      "expected_contains_best_resume": false,
+      "expected_contains_top_reasons": false,
+      "notes": "Empty digest should be valid and explicitly represented."
+    }
+  ]
+}

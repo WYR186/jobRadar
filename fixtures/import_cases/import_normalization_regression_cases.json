@@ -1,0 +1,92 @@
+{
+  "fixture_set": "import_normalization_regression_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "IMPNORM-001",
+      "category": "intern_remote_explicit_no_sponsor",
+      "input": {
+        "job_id": "job-import-001",
+        "title": "SOFTWARE ENGINEER INTERN",
+        "company": "  Acme Labs LLC  ",
+        "raw_text": "Remote internship role. Candidates must be legally authorized to work in the U.S. and we will not sponsor visas.",
+        "source": "manual",
+        "source_url": "https://example.com/jobs/1",
+        "location": "Remote - US"
+      },
+      "expected": {
+        "title": "Software Engineer Intern",
+        "company": "Acme Labs LLC",
+        "remote": true,
+        "job_type": "intern",
+        "level": "intern",
+        "sponsorship_status": "denied"
+      },
+      "notes": "Normalizes casing/whitespace and captures explicit sponsor denial."
+    },
+    {
+      "fixture_id": "IMPNORM-002",
+      "category": "new_grad_sponsor_supportive",
+      "input": {
+        "job_id": "job-import-002",
+        "title": "New Grad Software Engineer",
+        "company": "Orbit Technologies Inc.",
+        "raw_text": "Campus hire program. We provide visa sponsorship for qualified candidates.",
+        "source": "linkedin",
+        "source_url": "https://example.com/jobs/2",
+        "location": "San Jose, CA"
+      },
+      "expected": {
+        "title": "New Grad Software Engineer",
+        "company": "Orbit Technologies Inc.",
+        "remote": null,
+        "job_type": "new_grad",
+        "level": "entry",
+        "sponsorship_status": "confirmed"
+      },
+      "notes": "Detects new-grad role and explicit sponsorship support."
+    },
+    {
+      "fixture_id": "IMPNORM-003",
+      "category": "sparse_text_unknown_defaults",
+      "input": {
+        "job_id": "job-import-003",
+        "title": "Backend Engineer",
+        "company": "Nova Group",
+        "raw_text": "Build backend APIs and improve service reliability.",
+        "source": "greenhouse",
+        "source_url": "https://example.com/jobs/3",
+        "location": "Austin, TX"
+      },
+      "expected": {
+        "title": "Backend Engineer",
+        "company": "Nova Group",
+        "remote": null,
+        "job_type": "unknown",
+        "level": "unknown",
+        "sponsorship_status": "unknown"
+      },
+      "notes": "Unknown defaults should hold when no strong intent keywords are present."
+    },
+    {
+      "fixture_id": "IMPNORM-004",
+      "category": "dedup_company_suffix_normalization",
+      "input": {
+        "company_variants": [
+          "Acme Technologies, Inc.",
+          "ACME TECHNOLOGIES LLC",
+          "Acme Technologies Labs"
+        ],
+        "title": "Senior Software Engineer II",
+        "location": "Remote (United States)"
+      },
+      "expected": {
+        "normalized_company_for_dedup": "acme",
+        "normalized_title_for_dedup": "software engineer",
+        "normalized_location_for_dedup": "remote"
+      },
+      "notes": "Dedup normalization should collapse common company suffix noise and level suffixes."
+    }
+  ]
+}

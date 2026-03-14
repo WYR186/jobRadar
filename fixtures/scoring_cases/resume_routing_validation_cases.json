@@ -1,0 +1,81 @@
+{
+  "fixture_set": "resume_routing_validation_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "ROUTE-001",
+      "category": "swe_vs_ml_resume",
+      "job_snapshot": "Backend platform intern role with strong service reliability and API development focus.",
+      "route_candidates": [
+        {"resume_id": "resume-swe", "resume_variant": "swe", "active": true, "fit_signal": "high"},
+        {"resume_id": "resume-ml", "resume_variant": "ml", "active": true, "fit_signal": "medium"}
+      ],
+      "expected_best_resume_id": "resume-swe",
+      "expected_rank_order": ["resume-swe", "resume-ml"],
+      "notes": "SWE should beat ML on backend-heavy requirements."
+    },
+    {
+      "fixture_id": "ROUTE-002",
+      "category": "ml_vs_data_resume",
+      "job_snapshot": "Applied ML intern role with experiment pipelines, model evaluation, and feature engineering.",
+      "route_candidates": [
+        {"resume_id": "resume-ml", "resume_variant": "ml", "active": true, "fit_signal": "high"},
+        {"resume_id": "resume-data", "resume_variant": "data", "active": true, "fit_signal": "medium"}
+      ],
+      "expected_best_resume_id": "resume-ml",
+      "expected_rank_order": ["resume-ml", "resume-data"],
+      "notes": "ML resume should outrank data resume for model-centric role."
+    },
+    {
+      "fixture_id": "ROUTE-003",
+      "category": "systems_vs_swe_resume",
+      "job_snapshot": "Systems software intern role with Linux performance tuning and low-level C++ runtime work.",
+      "route_candidates": [
+        {"resume_id": "resume-systems", "resume_variant": "systems", "active": true, "fit_signal": "high"},
+        {"resume_id": "resume-swe", "resume_variant": "swe", "active": true, "fit_signal": "medium"}
+      ],
+      "expected_best_resume_id": "resume-systems",
+      "expected_rank_order": ["resume-systems", "resume-swe"],
+      "notes": "Systems resume should win on low-level domain overlap."
+    },
+    {
+      "fixture_id": "ROUTE-004",
+      "category": "active_inactive_resume_behavior",
+      "job_snapshot": "ML engineer intern role requiring PyTorch and model deployment.",
+      "route_candidates": [
+        {"resume_id": "resume-ml-old", "resume_variant": "ml", "active": false, "fit_signal": "high"},
+        {"resume_id": "resume-ml", "resume_variant": "ml", "active": true, "fit_signal": "medium"},
+        {"resume_id": "resume-swe", "resume_variant": "swe", "active": true, "fit_signal": "medium"}
+      ],
+      "expected_best_resume_id": "resume-ml",
+      "expected_rank_order": ["resume-ml", "resume-swe", "resume-ml-old"],
+      "notes": "Inactive resume should not be chosen as best route."
+    },
+    {
+      "fixture_id": "ROUTE-005",
+      "category": "no_clearly_good_resume_case",
+      "job_snapshot": "Embedded firmware role requiring RTOS, board bring-up, and C proficiency.",
+      "route_candidates": [
+        {"resume_id": "resume-ml", "resume_variant": "ml", "active": true, "fit_signal": "low"},
+        {"resume_id": "resume-data", "resume_variant": "data", "active": true, "fit_signal": "low"}
+      ],
+      "expected_best_resume_id": null,
+      "expected_rank_order": ["resume-ml", "resume-data"],
+      "notes": "Routing should allow no-clear-best outcome when all fits are poor."
+    },
+    {
+      "fixture_id": "ROUTE-006",
+      "category": "two_resumes_close_call",
+      "job_snapshot": "Data + ML hybrid internship with SQL pipelines and model monitoring responsibilities.",
+      "route_candidates": [
+        {"resume_id": "resume-ml", "resume_variant": "ml", "active": true, "fit_signal": "high"},
+        {"resume_id": "resume-data", "resume_variant": "data", "active": true, "fit_signal": "high"},
+        {"resume_id": "resume-swe", "resume_variant": "swe", "active": true, "fit_signal": "medium"}
+      ],
+      "expected_best_resume_id": "resume-ml",
+      "expected_rank_order": ["resume-ml", "resume-data", "resume-swe"],
+      "notes": "Close-call route tie-break should be deterministic and stable."
+    }
+  ]
+}

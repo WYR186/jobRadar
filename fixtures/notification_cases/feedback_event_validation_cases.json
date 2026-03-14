@@ -1,0 +1,175 @@
+{
+  "fixture_set": "feedback_event_validation_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "FDBK-001",
+      "event_type": "applied",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-001",
+        "job_id": "job-501",
+        "user_id": "default",
+        "action": "applied",
+        "resume_used": "resume-swe",
+        "notes": "Applied after referral.",
+        "created_at": "2026-03-13T09:15:00Z",
+        "metadata": {"source": "dashboard"}
+      },
+      "expected_shared_contract_valid": true,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "allow_if_unique_event_id",
+      "notes": "Baseline supported shared action."
+    },
+    {
+      "fixture_id": "FDBK-002",
+      "event_type": "skipped",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-002",
+        "job_id": "job-502",
+        "user_id": "default",
+        "action": "skipped",
+        "notes": "No sponsorship confidence.",
+        "created_at": "2026-03-13T10:20:00Z",
+        "metadata": {"reason_code": "sponsor_risk"}
+      },
+      "expected_shared_contract_valid": true,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "allow_if_distinct_timestamp",
+      "notes": "Supported shared action with metadata reason."
+    },
+    {
+      "fixture_id": "FDBK-003",
+      "event_type": "bookmarked",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-003",
+        "job_id": "job-503",
+        "user_id": "default",
+        "action": "bookmarked",
+        "created_at": "2026-03-13T11:00:00Z",
+        "metadata": {"folder": "follow_up"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "dedup_same_job_same_event_type_in_window",
+      "notes": "QA-layer accepts bookmarked as forward-compatible alias candidate."
+    },
+    {
+      "fixture_id": "FDBK-004",
+      "event_type": "OA_received",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-004",
+        "job_id": "job-504",
+        "user_id": "default",
+        "action": "oa_received",
+        "created_at": "2026-03-13T12:30:00Z",
+        "metadata": {"oa_platform": "HackerRank"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "allow_multiple_stages",
+      "notes": "Pipeline-stage signal not currently in shared action enum."
+    },
+    {
+      "fixture_id": "FDBK-005",
+      "event_type": "interview",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-005",
+        "job_id": "job-505",
+        "user_id": "default",
+        "action": "interview",
+        "created_at": "2026-03-13T13:45:00Z",
+        "metadata": {"round": "phone"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "allow_stage_progression",
+      "notes": "Interview stage event in QA extended set."
+    },
+    {
+      "fixture_id": "FDBK-006",
+      "event_type": "rejected",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-006",
+        "job_id": "job-506",
+        "user_id": "default",
+        "action": "rejected",
+        "created_at": "2026-03-13T15:05:00Z",
+        "metadata": {"stage": "onsite"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "single_terminal_event_preferred",
+      "notes": "Terminal-state event currently outside shared schema action set."
+    },
+    {
+      "fixture_id": "FDBK-007",
+      "event_type": "offer",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-007",
+        "job_id": "job-507",
+        "user_id": "default",
+        "action": "offer",
+        "created_at": "2026-03-13T16:20:00Z",
+        "metadata": {"offer_type": "intern_return"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "single_terminal_event_preferred",
+      "notes": "Offer event used for long-term outcome tracking."
+    },
+    {
+      "fixture_id": "FDBK-008",
+      "event_type": "invalid_missing_job_association",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-008",
+        "job_id": "",
+        "user_id": "default",
+        "action": "applied",
+        "created_at": "2026-03-13T16:30:00Z",
+        "metadata": {"source": "api"}
+      },
+      "expected_shared_contract_valid": false,
+      "expected_qa_contract_valid": false,
+      "expected_job_association_valid": false,
+      "expected_duplicate_policy": "reject",
+      "notes": "Missing job association should hard-fail validation."
+    },
+    {
+      "fixture_id": "FDBK-009",
+      "event_type": "duplicate_like_replay",
+      "payload": {
+        "schema_version": "1.0",
+        "event_id": "evt-009",
+        "job_id": "job-509",
+        "user_id": "default",
+        "action": "applied",
+        "created_at": "2026-03-13T17:00:00Z",
+        "metadata": {
+          "replay_of_event_id": "evt-009-prev",
+          "replayed_within_seconds": 10
+        }
+      },
+      "expected_shared_contract_valid": true,
+      "expected_qa_contract_valid": true,
+      "expected_job_association_valid": true,
+      "expected_duplicate_policy": "suppress",
+      "notes": "Valid shape but dedup policy should suppress replay-like duplicates."
+    }
+  ]
+}

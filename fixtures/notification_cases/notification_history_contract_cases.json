@@ -1,0 +1,41 @@
+{
+  "fixture_set": "notification_history_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "NHST-001",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "history_id": "hist-001",
+        "job_id": "job-901",
+        "mode": "realtime",
+        "channel": "email",
+        "status": "sent",
+        "dedup_key": "job-901|realtime|email",
+        "created_at": "2026-03-13T09:00:00Z",
+        "sent_at": "2026-03-13T09:00:05Z",
+        "reason": "qualified_high_signal"
+      },
+      "notes": "Valid sent history entry."
+    },
+    {
+      "fixture_id": "NHST-002",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "v1",
+        "history_id": "",
+        "job_id": "job-902",
+        "mode": "instant",
+        "channel": "sms",
+        "status": "done",
+        "dedup_key": "",
+        "created_at": "bad-ts",
+        "sent_at": "2026-03-13T08:55:00Z",
+        "reason": ""
+      },
+      "notes": "Invalid mode/channel/status/version/timestamps/non-empty fields case."
+    }
+  ]
+}

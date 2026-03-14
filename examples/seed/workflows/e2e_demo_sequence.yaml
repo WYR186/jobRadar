@@ -1,0 +1,64 @@
+name: e2e_demo_sequence
+updated_at: "2026-03-13"
+base_url: http://localhost:8000
+steps:
+  - id: step_1_import_job
+    objective: import one job
+    live_route:
+      method: POST
+      path: /jobs/import/text
+      request_file: examples/seed/jobs/import_text_swe_intern.json
+    expected:
+      - job_id returned
+      - status in [created, duplicate, queued]
+
+  - id: step_2_view_extraction
+    objective: view extraction output
+    live_route: none
+    alternate:
+      - GET /jobs/{job_id} and inspect has_extraction flag
+      - optional worker trigger: celery -A apps.worker.main.celery_app call ingestion.extract_job --args='["<job_id>"]'
+    expected:
+      - has_extraction true when extraction pipeline is implemented
+    placeholder_reason: extraction REST endpoint is not exposed in current branch
+
+  - id: step_3_view_score_and_class
+    objective: view score and class label
+    live_route: none
+    alternate:
+      - optional worker trigger: celery -A apps.worker.main.celery_app call scoring.score_job --args='["<job_id>", "default"]'
+      - optional DB check on job_scores if pipeline is enabled
+    expected:
+      - total_score and worth_applying/class label available when scoring service stabilizes
+    placeholder_reason: score REST endpoint is not exposed in current branch
+
+  - id: step_4_view_best_resume
+    objective: view recommended/best resume variant
+    live_route: none
+    alternate:
+      - use POST /resumes/upload + GET /resumes to ensure candidate variants are present
+      - read recommended_resume_variant from score payload when score API is available
+    expected:
+      - best resume route shown by score output
+    placeholder_reason: score retrieval API not exposed in current branch
+
+  - id: step_5_view_notification_or_digest
+    objective: view notification/digest output
+    live_route: none
+    alternate:
+      - inspect notifications table in DB if notification writer is active
+      - use snapshot template: examples/seed/notifications/digest_expected_example.json
+    expected:
+      - at least one digest item for high-score jobs
+    placeholder_reason: notification/digest API is not exposed in current branch
+
+  - id: step_6_record_feedback_action
+    objective: write a feedback action
+    live_route: none
+    alternate:
+      - use frontend action when available
+      - DB-level verification of feedback_events table if write path exists
+      - use sample payload: examples/seed/feedback/feedback_action_applied.json
+    expected:
+      - event stored with action in [applied, skipped, saved, archived, flagged]
+    placeholder_reason: feedback API endpoints are not exposed in current branch

@@ -1,0 +1,20 @@
+{
+  "placeholder": true,
+  "status": "pending_api_contract",
+  "suggested_shape": {
+    "job_id": "a7ef67a8-7b87-4b76-9e4d-c84d0a03f44a",
+    "total_score": 0.78,
+    "breakdown": {
+      "sponsorship_score": 0.85,
+      "skill_match_score": 0.8,
+      "domain_match_score": 0.75,
+      "level_match_score": 0.7,
+      "recency_score": 0.8
+    },
+    "recommended_resume_variant": "swe",
+    "worth_applying": true,
+    "priority": "high",
+    "class_label": "strong_apply"
+  },
+  "note": "Score/class label API endpoint is not exposed in current branch. class_label is demo alias for decision UI."
+}

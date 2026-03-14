@@ -1,0 +1,78 @@
+{
+  "pack_id": "demo_safe_scenario_pack",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "stable_scenarios": [
+    {
+      "scenario_id": "DEMO-001",
+      "domain": "sponsor_detection",
+      "title": "Explicit no sponsorship to Low Chance",
+      "fixture_refs": [
+        "fixtures/sponsor_cases/sponsor_benchmark_cases.json#SPON-B001",
+        "fixtures/scoring_cases/scoring_regression_cases.json#SCR-R003"
+      ],
+      "why_stable": "Explicit denial language and high-confidence risk signals are deterministic.",
+      "demo_safe": true
+    },
+    {
+      "scenario_id": "DEMO-002",
+      "domain": "scoring_classification",
+      "title": "Sponsor unclear with strong technical fit to Stretch",
+      "fixture_refs": [
+        "fixtures/sponsor_cases/sponsor_benchmark_cases.json#SPON-B005",
+        "fixtures/scoring_cases/scoring_regression_cases.json#SCR-R002"
+      ],
+      "why_stable": "Shows uncertainty-aware recommendation without hard false confidence.",
+      "demo_safe": true
+    },
+    {
+      "scenario_id": "DEMO-003",
+      "domain": "resume_routing",
+      "title": "Close-call routing between SWE and ML resumes",
+      "fixture_refs": [
+        "fixtures/scoring_cases/resume_routing_validation_cases.json#ROUTE-006",
+        "fixtures/scoring_cases/resume_route_payload_contract_cases.json#ROUTE-C001"
+      ],
+      "why_stable": "Route ordering and selected resume rationale are contract-validated.",
+      "demo_safe": true
+    },
+    {
+      "scenario_id": "DEMO-004",
+      "domain": "notifications_digest",
+      "title": "Rescore dedup suppression",
+      "fixture_refs": [
+        "fixtures/notification_cases/dedup_boundary_cases.json#DEDUP-001",
+        "fixtures/notification_cases/notification_regression_cases.json#NOTIF-R006"
+      ],
+      "why_stable": "Demonstrates anti-spam behavior with deterministic expected suppression.",
+      "demo_safe": true
+    },
+    {
+      "scenario_id": "DEMO-005",
+      "domain": "digest",
+      "title": "Mixed Qualified/Stretch digest ordering",
+      "fixture_refs": [
+        "fixtures/notification_cases/digest_regression_cases.json#DIG-R001"
+      ],
+      "why_stable": "Sorted output and reason display are covered in regression checks.",
+      "demo_safe": true
+    }
+  ],
+  "avoid_live_demo_scenarios": [
+    {
+      "scenario_id": "AVOID-001",
+      "title": "Legal-heavy sponsor language without explicit policy",
+      "reason": "High sponsor false-positive/false-negative sensitivity."
+    },
+    {
+      "scenario_id": "AVOID-002",
+      "title": "Aggregate/read API payload semantics",
+      "reason": "No dedicated acceptance fixtures in current bounded QA scope."
+    },
+    {
+      "scenario_id": "AVOID-003",
+      "title": "Extended feedback lifecycle as shared-core contract",
+      "reason": "Still QA-layer pending shared enum freeze."
+    }
+  ]
+}

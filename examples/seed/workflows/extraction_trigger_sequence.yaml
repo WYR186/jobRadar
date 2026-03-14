@@ -1,0 +1,31 @@
+name: extraction_trigger_sequence
+updated_at: "2026-03-13"
+sequence:
+  - step: create_job
+    type: api
+    endpoint: POST /jobs/import/text
+    request_file: examples/seed/jobs/import_text_swe_intern.json
+    output: job_id
+
+  - step: trigger_extraction_worker
+    type: worker_task
+    task: ingestion.extract_job
+    command: >
+      celery -A apps.worker.main.celery_app call ingestion.extract_job --args='["<job_id>"]'
+    status: placeholder_task_exists
+    note: task is defined but currently returns placeholder
+
+  - step: check_job_flags
+    type: api
+    endpoint: GET /jobs/<job_id>
+    expected_signals:
+      - has_extraction may stay false until extraction implementation lands
+      - has_raw_text depends on ingestion path and worker fetch implementation
+
+  - step: get_extraction_detail
+    type: api_placeholder
+    endpoint: not_available_yet
+    note: no dedicated GET extraction endpoint is exposed in current API routers
+assumptions:
+  - Sequence is valid for current codebase as of 2026-03-13.
+  - Extraction read endpoint shape is pending backend mainline.

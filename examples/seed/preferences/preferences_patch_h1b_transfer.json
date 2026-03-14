@@ -1,0 +1,13 @@
+{
+  "require_sponsorship": true,
+  "visa_status": "H1B",
+  "target_job_types": ["full_time", "new_grad"],
+  "target_domains": ["swe", "systems"],
+  "target_locations": ["Austin, TX", "New York, NY"],
+  "remote_ok": false,
+  "min_score_threshold": 0.55,
+  "notify_above_score": 0.75,
+  "blocked_companies": [],
+  "blocked_keywords": ["no visa sponsorship"],
+  "notification_channels": ["console", "slack"]
+}

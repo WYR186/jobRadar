@@ -1,0 +1,251 @@
+{
+  "fixture_set": "ownership_readiness_sanity_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "OWN-001",
+      "category": "owner_scope_placeholder_presence",
+      "snapshot_summary": "Single-user readiness payload explicitly carries placeholder scope metadata.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Scope fields are migration placeholders."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-swe", "resume-ml"]
+        },
+        "feedback_scope": {
+          "owner_id": "default",
+          "feedback_event_ids": ["evt-1"]
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-job-001"]
+        },
+        "readiness_only_fields": [
+          "owner_scope.team_id",
+          "owner_scope.org_id"
+        ],
+        "boundary_comments": [
+          "Placeholder owner/team/org fields are not active auth boundaries yet."
+        ],
+        "claims_full_multi_user": false,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": true,
+      "notes": "Presence and honesty of placeholder scope metadata should pass sanity checks."
+    },
+    {
+      "fixture_id": "OWN-002",
+      "category": "user_scoped_preference_assumptions",
+      "snapshot_summary": "Preferences remain owner-scoped and consistent with export/feedback scopes.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "partial",
+          "readiness_notes": "Preference scoping ready for future extension."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-data"]
+        },
+        "feedback_scope": {
+          "owner_id": "default",
+          "feedback_event_ids": []
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-summary-001"]
+        },
+        "readiness_only_fields": [
+          "preferences_scope.owner_id"
+        ],
+        "boundary_comments": [
+          "User-scoped preferences are placeholders until auth/multi-user is implemented."
+        ],
+        "claims_full_multi_user": false,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": true,
+      "notes": "Preference assumptions should remain explicit and non-overstated."
+    },
+    {
+      "fixture_id": "OWN-003",
+      "category": "scope_consistency_resume_feedback_export",
+      "snapshot_summary": "Resume/feedback/export scopes all map to same owner_id.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Scope consistency validated for archival paths."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-systems"]
+        },
+        "feedback_scope": {
+          "owner_id": "default",
+          "feedback_event_ids": ["evt-301", "evt-302"]
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-feedback-001", "exp-digest-001"]
+        },
+        "readiness_only_fields": [
+          "feedback_scope.owner_id",
+          "export_scope.owner_id"
+        ],
+        "boundary_comments": [
+          "Cross-entity ownership linkage is present but still readiness-only."
+        ],
+        "claims_full_multi_user": false,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": true,
+      "notes": "Scope consistency is a sanity requirement before future ownership implementation."
+    },
+    {
+      "fixture_id": "OWN-004",
+      "category": "future_multi_user_boundary_honesty",
+      "snapshot_summary": "Future multi-user boundary comments are explicit, avoiding false implementation claims.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "multi_user_readiness_placeholder",
+          "readiness_status": "future_multi_user",
+          "readiness_notes": "Readiness markers only; org/team auth not implemented."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-ml"]
+        },
+        "feedback_scope": {
+          "owner_id": "default",
+          "feedback_event_ids": []
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-placeholder-001"]
+        },
+        "readiness_only_fields": [
+          "owner_scope.org_id",
+          "owner_scope.team_id",
+          "owner_scope.visibility_scope"
+        ],
+        "boundary_comments": [
+          "Future multi-user ownership is not implemented; this is readiness metadata only."
+        ],
+        "claims_full_multi_user": false,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": true,
+      "notes": "Boundary honesty should pass when placeholder language is explicit and non-promissory."
+    },
+    {
+      "fixture_id": "OWN-005",
+      "category": "readiness_not_feature_complete",
+      "snapshot_summary": "Readiness fields exist but explicitly marked as not complete feature delivery.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "partial",
+          "readiness_notes": "Foundational fields only; not complete multi-user support."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-swe"]
+        },
+        "feedback_scope": {
+          "owner_id": "default",
+          "feedback_event_ids": ["evt-901"]
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-job-001"]
+        },
+        "readiness_only_fields": [
+          "owner_scope.owner_id"
+        ],
+        "boundary_comments": [
+          "Readiness fields should not be interpreted as completed auth/org logic."
+        ],
+        "claims_full_multi_user": false,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": true,
+      "notes": "Case ensures readiness is represented as readiness, not shipped feature completeness."
+    },
+    {
+      "fixture_id": "OWN-006",
+      "category": "misleading_readiness_claim_invalid",
+      "snapshot_summary": "Invalid case where payload claims complete multi-user while still marked placeholder and inconsistent scopes.",
+      "payload": {
+        "schema_version": "1.0",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "multi_user_readiness_placeholder",
+          "readiness_status": "future_multi_user",
+          "readiness_notes": "Placeholder fields only."
+        },
+        "preferences_scope": {
+          "owner_id": "default",
+          "user_preferences_id": "prefs-default"
+        },
+        "resume_scope": {
+          "owner_id": "default",
+          "resume_ids": ["resume-swe"]
+        },
+        "feedback_scope": {
+          "owner_id": "user-b",
+          "feedback_event_ids": ["evt-1001"]
+        },
+        "export_scope": {
+          "owner_id": "default",
+          "export_ids": ["exp-feedback-001"]
+        },
+        "readiness_only_fields": [
+          "owner_scope.org_id"
+        ],
+        "boundary_comments": [
+          "Everything is production ready."
+        ],
+        "claims_full_multi_user": true,
+        "multi_user_boundary_status": "future_readiness_only"
+      },
+      "expected_valid": false,
+      "notes": "Payload must fail due to misleading completion claim and owner scope inconsistency."
+    }
+  ]
+}

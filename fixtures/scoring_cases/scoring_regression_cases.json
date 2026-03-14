@@ -1,0 +1,220 @@
+{
+  "fixture_set": "scoring_regression_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "SCR-R001",
+      "category": "high_quality_qualified_job",
+      "job_snapshot": {
+        "title": "Machine Learning Intern",
+        "summary": "Build ranking models for recommendations with strong mentorship and production deployment exposure.",
+        "sponsorship_context": "Supports CPT/OPT and can sponsor selected candidates.",
+        "skills_required": ["python", "pytorch", "experimentation"]
+      },
+      "resume_setup_summary": "Active resumes: resume-ml (ml), resume-swe (swe). ML resume has direct model deployment projects.",
+      "expected_label": "qualified",
+      "expected_best_resume_type_or_id": "resume-ml",
+      "expected_top_reasons": [
+        "sponsor policy is supportive",
+        "skill match is strong",
+        "job level aligns with intern target"
+      ],
+      "expected_red_flags": [],
+      "notes": "Canonical high-confidence qualified case."
+    },
+    {
+      "fixture_id": "SCR-R002",
+      "category": "sponsor_unclear_stretch_job",
+      "job_snapshot": {
+        "title": "Backend Engineer Intern",
+        "summary": "Build internal APIs in Java and Kotlin with ownership of service reliability.",
+        "sponsorship_context": "Applicants must be eligible to work in the U.S.; sponsorship policy not explicitly stated.",
+        "skills_required": ["java", "kotlin", "rest api"]
+      },
+      "resume_setup_summary": "Active resumes: resume-swe (swe), resume-data (data). SWE resume meets most technical requirements.",
+      "expected_label": "stretch",
+      "expected_best_resume_type_or_id": "resume-swe",
+      "expected_top_reasons": [
+        "technical fit is above average",
+        "sponsorship policy remains ambiguous"
+      ],
+      "expected_red_flags": [
+        "ambiguous_authorization"
+      ],
+      "notes": "Stretch due to sponsor uncertainty rather than technical gap."
+    },
+    {
+      "fixture_id": "SCR-R003",
+      "category": "low_chance_no_sponsorship",
+      "job_snapshot": {
+        "title": "Software Engineer New Grad",
+        "summary": "Core backend role with distributed systems focus.",
+        "sponsorship_context": "Will not sponsor employment visas now or in the future.",
+        "skills_required": ["python", "distributed systems", "sql"]
+      },
+      "resume_setup_summary": "Active resumes: resume-swe (swe), resume-ml (ml). Skill fit is good but sponsor denial is explicit.",
+      "expected_label": "low_chance",
+      "expected_best_resume_type_or_id": "resume-swe",
+      "expected_top_reasons": [
+        "explicit no sponsorship policy",
+        "eligibility gate overrides technical fit"
+      ],
+      "expected_red_flags": [
+        "no_sponsorship",
+        "future_sponsorship_denied"
+      ],
+      "notes": "Critical guard case against false optimism."
+    },
+    {
+      "fixture_id": "SCR-R004",
+      "category": "title_good_but_unrealistic_requirements",
+      "job_snapshot": {
+        "title": "Software Engineer Intern",
+        "summary": "Intern title but asks for principal-level architecture ownership and 8+ years experience.",
+        "sponsorship_context": "No explicit sponsorship mention.",
+        "skills_required": ["system design", "large-scale architecture"]
+      },
+      "resume_setup_summary": "Active resumes: resume-swe (swe), resume-systems (systems). None meet unrealistic bar.",
+      "expected_label": "low_chance",
+      "expected_best_resume_type_or_id": "resume-systems",
+      "expected_top_reasons": [
+        "role expectations mismatch intern scope",
+        "experience bar is unrealistic"
+      ],
+      "expected_red_flags": [
+        "intern_title_mismatch",
+        "unrealistic_experience_requirements"
+      ],
+      "notes": "Designed to protect against title-only scoring optimism."
+    },
+    {
+      "fixture_id": "SCR-R005",
+      "category": "high_tech_fit_high_sponsor_risk",
+      "job_snapshot": {
+        "title": "Applied ML Engineer",
+        "summary": "High alignment with candidate ML stack and production ML deployment.",
+        "sponsorship_context": "Active security clearance required; U.S. citizenship required due to export control.",
+        "skills_required": ["python", "pytorch", "ml deployment"]
+      },
+      "resume_setup_summary": "Active resumes: resume-ml (ml), resume-swe (swe). ML resume is strong technically.",
+      "expected_label": "low_chance",
+      "expected_best_resume_type_or_id": "resume-ml",
+      "expected_top_reasons": [
+        "technical fit is strong",
+        "clearance and citizenship restrictions block eligibility"
+      ],
+      "expected_red_flags": [
+        "clearance_required",
+        "export_control_restriction"
+      ],
+      "notes": "High-fit but low-eligibility boundary anchor."
+    },
+    {
+      "fixture_id": "SCR-R006",
+      "category": "sponsor_ok_but_tech_mismatch",
+      "job_snapshot": {
+        "title": "Embedded Firmware Engineer",
+        "summary": "Heavy C/C++, RTOS, and hardware integration requirements.",
+        "sponsorship_context": "International candidates welcome; sponsor support available case-by-case.",
+        "skills_required": ["c/c++", "rtos", "firmware"]
+      },
+      "resume_setup_summary": "Active resumes: resume-ml (ml), resume-data (data). Neither has embedded systems depth.",
+      "expected_label": "stretch",
+      "expected_best_resume_type_or_id": "resume-ml",
+      "expected_top_reasons": [
+        "eligibility appears workable",
+        "technical mismatch is significant"
+      ],
+      "expected_red_flags": [
+        "weak_skill_fit"
+      ],
+      "notes": "High-eligibility, weak-fit boundary case."
+    },
+    {
+      "fixture_id": "SCR-R007",
+      "category": "systems_embedded_style_role",
+      "job_snapshot": {
+        "title": "Systems Software Intern",
+        "summary": "Kernel-adjacent tooling, Linux performance debugging, and C++ runtime optimization.",
+        "sponsorship_context": "Sponsorship not mentioned.",
+        "skills_required": ["c++", "linux", "performance profiling"]
+      },
+      "resume_setup_summary": "Active resumes: resume-systems (systems), resume-swe (swe). Systems resume has low-level project fit.",
+      "expected_label": "stretch",
+      "expected_best_resume_type_or_id": "resume-systems",
+      "expected_top_reasons": [
+        "systems resume has strongest domain overlap",
+        "sponsor policy is unknown"
+      ],
+      "expected_red_flags": [
+        "missing_sponsorship_info"
+      ],
+      "notes": "Resume routing plus sponsor-unknown behavior check."
+    },
+    {
+      "fixture_id": "SCR-R008",
+      "category": "ml_role_resume_swe_skew",
+      "job_snapshot": {
+        "title": "ML Platform Intern",
+        "summary": "Model training pipelines and feature store tooling using Python and Spark.",
+        "sponsorship_context": "No sponsorship denial language present.",
+        "skills_required": ["python", "spark", "ml pipelines"]
+      },
+      "resume_setup_summary": "Active resumes: resume-swe (swe), resume-ml-lite (ml). SWE resume has stronger backend depth but weaker ML evidence.",
+      "expected_label": "stretch",
+      "expected_best_resume_type_or_id": "resume-ml-lite",
+      "expected_top_reasons": [
+        "ml-leaning resume is preferable for domain signaling",
+        "overall fit is moderate"
+      ],
+      "expected_red_flags": [
+        "domain_fit_partial"
+      ],
+      "notes": "Protects against over-favoring general SWE resume on ML jobs."
+    },
+    {
+      "fixture_id": "SCR-R009",
+      "category": "multiple_resumes_competing_best_route",
+      "job_snapshot": {
+        "title": "Data + ML Engineer Intern",
+        "summary": "Hybrid role combining experimentation, SQL-heavy pipelines, and model monitoring.",
+        "sponsorship_context": "Sponsor policy is neutral; no explicit denial.",
+        "skills_required": ["python", "sql", "experimentation", "monitoring"]
+      },
+      "resume_setup_summary": "Active resumes: resume-ml (ml), resume-data (data), resume-swe (swe). ML and Data resumes are close-call.",
+      "expected_label": "qualified",
+      "expected_best_resume_type_or_id": "resume-ml",
+      "expected_top_reasons": [
+        "two strong resumes are available",
+        "ml resume slightly edges on experimentation depth"
+      ],
+      "expected_red_flags": [
+        "close_call_routing"
+      ],
+      "notes": "Route tie-break sensitivity case."
+    },
+    {
+      "fixture_id": "SCR-R010",
+      "category": "low_quality_recruiter_post",
+      "job_snapshot": {
+        "title": "Ninja Engineer ASAP",
+        "summary": "Urgent recruiter post with vague requirements and poor role clarity.",
+        "sponsorship_context": "Work authorization required; no policy detail.",
+        "skills_required": ["communication"]
+      },
+      "resume_setup_summary": "Active resumes: resume-swe (swe), resume-ml (ml). Inputs are too low-signal for confident routing.",
+      "expected_label": "low_chance",
+      "expected_best_resume_type_or_id": "none",
+      "expected_top_reasons": [
+        "job quality and signal are weak",
+        "sponsor policy is ambiguous"
+      ],
+      "expected_red_flags": [
+        "low_signal_jd",
+        "recruiter_style_text"
+      ],
+      "notes": "Regression guard for low-quality posting handling."
+    }
+  ]
+}

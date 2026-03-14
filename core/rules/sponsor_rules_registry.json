@@ -1,0 +1,256 @@
+{
+  "registry_version": "0.2.0",
+  "schema_version": "1.0",
+  "last_updated": "2026-03-13",
+  "notes": "Focused Specialist support asset. Rule registry only; not a full detection engine.",
+  "categories": {
+    "strong_negative_signals": [
+      {
+        "pattern": "\\bno\\s+(visa\\s+)?sponsorship\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Direct statement that employer will not sponsor.",
+        "example": "We do not offer visa sponsorship for this role."
+      },
+      {
+        "pattern": "\\bwill\\s+not\\s+sponsor\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Explicit future denial language.",
+        "example": "Company will not sponsor employment visas now or in the future."
+      },
+      {
+        "pattern": "\\bcannot\\s+provide\\s+(employment\\s+)?visa\\s+sponsorship\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Strong denial phrasing used in legal/disclaimer sections.",
+        "example": "At this time, we cannot provide employment visa sponsorship."
+      },
+      {
+        "pattern": "\\bmust\\s+not\\s+require\\s+(visa\\s+)?sponsorship\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Eligibility gate excludes candidates needing sponsorship.",
+        "example": "Candidates must not require sponsorship now or in the future."
+      },
+      {
+        "pattern": "\\bno\\s+opt\\/?cpt\\b",
+        "type": "student_visa_denial",
+        "strength": "high",
+        "notes": "Directly excludes common international student work authorization paths.",
+        "example": "No OPT/CPT candidates will be considered."
+      },
+      {
+        "pattern": "\\bnot\\s+eligible\\s+for\\s+employer[- ]sponsored\\s+visa\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Strong disqualifier written in eligibility sections.",
+        "example": "Applicants requiring employer-sponsored visas are not eligible."
+      },
+      {
+        "pattern": "\\bunable\\s+to\\s+sponsor\\b",
+        "type": "visa_denial",
+        "strength": "high",
+        "notes": "Equivalent rejection wording with high confidence.",
+        "example": "We are currently unable to sponsor work visas."
+      }
+    ],
+    "strong_citizenship_signals": [
+      {
+        "pattern": "\\bu\\.?s\\.?\\s+citizens?\\s+only\\b",
+        "type": "citizenship_gate",
+        "strength": "high",
+        "notes": "Hard citizenship requirement.",
+        "example": "US citizens only."
+      },
+      {
+        "pattern": "\\blawful\\s+permanent\\s+residents?\\s+only\\b",
+        "type": "residency_gate",
+        "strength": "high",
+        "notes": "Hard green-card-only signal.",
+        "example": "Only lawful permanent residents are eligible."
+      },
+      {
+        "pattern": "\\bmust\\s+be\\s+legally\\s+authorized\\s+to\\s+work\\s+in\\s+the\\s+u\\.?s\\.?\\s+without\\s+sponsorship\\b",
+        "type": "authorization_without_sponsorship",
+        "strength": "high",
+        "notes": "Explicitly excludes candidates requiring sponsorship.",
+        "example": "Must be legally authorized to work in the U.S. without sponsorship."
+      },
+      {
+        "pattern": "\\bpermanent\\s+work\\s+authorization\\s+required\\b",
+        "type": "permanent_authorization_gate",
+        "strength": "high",
+        "notes": "Disqualifies temporary work authorization paths like OPT.",
+        "example": "Permanent work authorization required for all hires."
+      },
+      {
+        "pattern": "\\bno\\s+future\\s+visa\\s+sponsorship\\b",
+        "type": "future_visa_denial",
+        "strength": "high",
+        "notes": "Combines present/future disqualification language.",
+        "example": "No current or future visa sponsorship is available."
+      },
+      {
+        "pattern": "\\bmust\\s+have\\s+indefinite\\s+right\\s+to\\s+work\\b",
+        "type": "indefinite_work_right_gate",
+        "strength": "high",
+        "notes": "Strong proxy for permanent authorization requirement.",
+        "example": "Applicants must have indefinite right to work in the U.S."
+      }
+    ],
+    "strong_clearance_signals": [
+      {
+        "pattern": "\\bsecurity\\s+clearance\\s+required\\b",
+        "type": "clearance_gate",
+        "strength": "high",
+        "notes": "Security clearance often implies strict work authorization constraints.",
+        "example": "Active security clearance required."
+      },
+      {
+        "pattern": "\\bu\\.?s\\.?\\s+citizenship\\s+required\\s+due\\s+to\\s+export\\s+control\\b",
+        "type": "export_control_citizenship_gate",
+        "strength": "high",
+        "notes": "Export control legal requirement, high confidence exclusion.",
+        "example": "U.S. citizenship is required due to export control laws."
+      },
+      {
+        "pattern": "\\bitar\\b",
+        "type": "export_control_signal",
+        "strength": "high",
+        "notes": "ITAR mention is a strong legal eligibility signal.",
+        "example": "Position subject to ITAR restrictions."
+      },
+      {
+        "pattern": "\\bear\\b",
+        "type": "export_control_signal",
+        "strength": "high",
+        "notes": "EAR mention can indicate export-control restrictions.",
+        "example": "Role may involve controlled technologies under EAR."
+      },
+      {
+        "pattern": "\\bdefense\\s+contract(or|ing)\\b",
+        "type": "defense_eligibility_signal",
+        "strength": "high",
+        "notes": "Defense contracting context often accompanies eligibility gates.",
+        "example": "Join our defense contractor engineering team."
+      },
+      {
+        "pattern": "\\bgovernment\\s+clients?\\s+require\\s+u\\.?s\\.?\\s+citizenship\\b",
+        "type": "government_citizenship_gate",
+        "strength": "high",
+        "notes": "Government project requirements can be explicit gating constraints.",
+        "example": "Government clients require U.S. citizenship for this position."
+      }
+    ],
+    "weak_authorization_signals": [
+      {
+        "pattern": "\\bwork\\s+authorization\\s+required\\b",
+        "type": "authorization_generic",
+        "strength": "medium",
+        "notes": "Generic requirement; sponsorship stance is unclear without extra context.",
+        "example": "Work authorization required."
+      },
+      {
+        "pattern": "\\blegally\\s+authorized\\s+to\\s+work\\s+in\\s+the\\s+united\\s+states\\b",
+        "type": "authorization_generic",
+        "strength": "medium",
+        "notes": "Common phrasing with ambiguous sponsorship implications.",
+        "example": "Applicants must be legally authorized to work in the United States."
+      },
+      {
+        "pattern": "\\bproof\\s+of\\s+work\\s+authorization\\b",
+        "type": "authorization_documentation",
+        "strength": "medium",
+        "notes": "Documentation requirement alone does not indicate denial or support.",
+        "example": "Proof of work authorization is required before start date."
+      },
+      {
+        "pattern": "\\beligible\\s+to\\s+work\\s+in\\s+the\\s+u\\.?s\\.?\\b",
+        "type": "authorization_generic",
+        "strength": "medium",
+        "notes": "Eligibility phrasing requires follow-up context.",
+        "example": "Candidate must be eligible to work in the U.S."
+      },
+      {
+        "pattern": "\\bemployment\\s+eligibility\\s+verification\\s+required\\b",
+        "type": "i9_compliance_signal",
+        "strength": "low",
+        "notes": "Typical compliance text, usually weak signal.",
+        "example": "Employment eligibility verification is required upon hire."
+      },
+      {
+        "pattern": "\\b(i[- ]?9|e[- ]?verify)\\b",
+        "type": "i9_compliance_signal",
+        "strength": "low",
+        "notes": "Compliance boilerplate references that should remain weak signals.",
+        "example": "All offers are contingent on I-9 and E-Verify completion."
+      },
+      {
+        "pattern": "\\bability\\s+to\\s+obtain\\s+work\\s+authorization\\b",
+        "type": "authorization_generic",
+        "strength": "low",
+        "notes": "Could indicate flexibility, not a clear deny/support statement.",
+        "example": "Must have ability to obtain work authorization in the U.S."
+      }
+    ],
+    "ambiguous_signals": [
+      {
+        "pattern": "\\bsponsorship\\s+not\\s+mentioned\\b",
+        "type": "absence_signal",
+        "strength": "low",
+        "notes": "Metadata marker used when JD has no sponsorship language.",
+        "example": "Sponsorship not mentioned in this job post."
+      },
+      {
+        "pattern": "\\bcase[- ]by[- ]case\\s+basis\\b",
+        "type": "policy_variability",
+        "strength": "low",
+        "notes": "Potentially positive but uncertain.",
+        "example": "Visa sponsorship is reviewed on a case-by-case basis."
+      },
+      {
+        "pattern": "\\bmay\\s+support\\s+visa\\s+transfers?\\b",
+        "type": "partial_support",
+        "strength": "low",
+        "notes": "Transfer support does not guarantee new sponsorship.",
+        "example": "We may support visa transfers for selected candidates."
+      },
+      {
+        "pattern": "\\bcandidates?\\s+requiring\\s+sponsorship\\s+are\\s+encouraged\\s+to\\s+inquire\\b",
+        "type": "inquiry_signal",
+        "strength": "low",
+        "notes": "Encouraging inquiry is not a firm sponsorship commitment.",
+        "example": "Candidates requiring sponsorship are encouraged to inquire."
+      },
+      {
+        "pattern": "\\bimmigration\\s+status\\s+will\\s+be\\s+considered\\b",
+        "type": "policy_variability",
+        "strength": "low",
+        "notes": "Suggests review process, no explicit decision.",
+        "example": "Immigration status will be considered during final review."
+      },
+      {
+        "pattern": "\\binternational\\s+students?\\s+welcome\\b",
+        "type": "international_friendly_hint",
+        "strength": "medium",
+        "notes": "Positive hint but not equal to guaranteed sponsorship.",
+        "example": "International students are welcome to apply."
+      },
+      {
+        "pattern": "\\b(support|supports)\\s+cpt\\/?opt\\b",
+        "type": "international_friendly_hint",
+        "strength": "medium",
+        "notes": "Positive signal for international students, but not always universal sponsorship.",
+        "example": "We support CPT/OPT for eligible interns."
+      },
+      {
+        "pattern": "\\breviewed\\s+individually\\b",
+        "type": "policy_variability",
+        "strength": "low",
+        "notes": "Review-by-case phrasing indicates ambiguous sponsorship policy.",
+        "example": "New sponsorship is reviewed individually."
+      }
+    ]
+  }
+}

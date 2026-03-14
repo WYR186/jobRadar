@@ -1,0 +1,41 @@
+{
+  "signoff_id": "qa_signoff_summary",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "decision": "conditional_signoff",
+  "stable_for_acceptance": [
+    "import_normalization core paths",
+    "explicit sponsor denial/support detection",
+    "non-boundary score/classification outcomes",
+    "resume routing on clear winner scenarios",
+    "notification safe-fail on missing critical fields",
+    "dedup suppression for repeated same-job same-mode pushes",
+    "export/archive payload integrity and ownership-readiness sanity checks"
+  ],
+  "showable_with_caveats": [
+    "sponsor unclear legal language",
+    "Qualified/Stretch and Stretch/Low Chance boundaries",
+    "digest payload presentation fields",
+    "extended feedback lifecycle events",
+    "ownership readiness fields are future-readiness only"
+  ],
+  "not_recommended_for_core_demo": [
+    "aggregate/read API payload semantics without dedicated acceptance tests",
+    "unfrozen QA-layer fields presented as shared-core contracts",
+    "presenting readiness placeholders as completed multi-user/auth functionality"
+  ],
+  "highest_risk_boundaries": [
+    "sponsor_unclear_boundary",
+    "qualified_vs_stretch_boundary",
+    "stretch_vs_low_chance_boundary",
+    "duplicate_notification_edge",
+    "feedback_illegal_event"
+  ],
+  "critical_issues": [],
+  "non_critical_issues": [
+    "Digest shared schema ownership is pending",
+    "Extended feedback action enum is pending in shared core",
+    "Resume route payload ownership is still QA-layer",
+    "Export/archive contracts are QA-layer pending shared schema ownership"
+  ]
+}

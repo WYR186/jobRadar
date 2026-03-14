@@ -1,0 +1,75 @@
+{
+  "fixture_set": "digest_payload_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "DGST-001",
+      "expected_valid": true,
+      "payload": {
+        "schema_version": "1.0",
+        "digest_date": "2026-03-13",
+        "channel": "console",
+        "max_items": 5,
+        "items": [
+          {
+            "job_id": "job-801",
+            "title": "ML Intern",
+            "company": "Orbit Labs",
+            "class_label": "qualified",
+            "total_score": 0.84,
+            "sponsorship_status": "confirmed",
+            "recommended_resume": "resume-ml",
+            "key_reasons": ["Strong fit", "Sponsor support"],
+            "red_flags": []
+          },
+          {
+            "job_id": "job-802",
+            "title": "Backend Intern",
+            "company": "Acme",
+            "class_label": "stretch",
+            "total_score": 0.66,
+            "sponsorship_status": "unknown",
+            "recommended_resume": "resume-swe",
+            "key_reasons": ["Moderate fit", "Policy unclear"],
+            "red_flags": ["ambiguous_authorization"]
+          }
+        ]
+      },
+      "notes": "Valid digest payload with mixed class labels."
+    },
+    {
+      "fixture_id": "DGST-002",
+      "expected_valid": false,
+      "payload": {
+        "schema_version": "1.0",
+        "digest_date": "03-13-2026",
+        "channel": "pager",
+        "max_items": 1,
+        "items": [
+          {
+            "job_id": "job-803",
+            "title": "Job A",
+            "company": "A",
+            "class_label": "qualified",
+            "total_score": 0.6,
+            "sponsorship_status": "unknown",
+            "recommended_resume": "resume-swe",
+            "key_reasons": ["ok"]
+          },
+          {
+            "job_id": "job-803",
+            "title": "Job A duplicate",
+            "company": "A",
+            "class_label": "stretch",
+            "total_score": 0.7,
+            "sponsorship_status": "unknown",
+            "recommended_resume": "resume-swe",
+            "key_reasons": []
+          }
+        ]
+      },
+      "notes": "Invalid digest date/channel/dup item/order/max_items/reasons case."
+    }
+  ]
+}

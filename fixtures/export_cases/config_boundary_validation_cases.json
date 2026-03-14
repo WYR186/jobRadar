@@ -1,0 +1,151 @@
+{
+  "fixture_set": "config_boundary_validation_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "CFG-001",
+      "mode": "local_dev",
+      "assumption_summary": "Local-dev mode with filesystem export enabled and placeholder flags disabled.",
+      "payload": {
+        "schema_version": "1.0",
+        "app_mode": "local_dev",
+        "feature_flags": {
+          "export_enabled": true,
+          "archive_enabled": true,
+          "ownership_readiness_enabled": true,
+          "multi_user_auth_enabled": false
+        },
+        "placeholder_flags": [
+          "multi_user_auth_enabled"
+        ],
+        "claims_production_ready": false,
+        "env_values": {
+          "provider_mode": "mock",
+          "notification_channel": "console",
+          "export_output_mode": "filesystem",
+          "export_output_dir": "./tmp/jobradar_exports",
+          "export_format": "json"
+        },
+        "env_source": {
+          "provider_mode": "default",
+          "notification_channel": "default",
+          "export_output_mode": "config",
+          "export_output_dir": "config",
+          "export_format": "default"
+        },
+        "boundary_notes": "Local-dev export path is workspace-local and not a production artifact store."
+      },
+      "expected_valid": true,
+      "notes": "Valid local-dev baseline with honest placeholder signaling."
+    },
+    {
+      "fixture_id": "CFG-002",
+      "mode": "demo",
+      "assumption_summary": "Demo mode with deterministic provider/channel and dry-run export behavior.",
+      "payload": {
+        "schema_version": "1.0",
+        "app_mode": "demo",
+        "feature_flags": {
+          "export_enabled": true,
+          "archive_enabled": true,
+          "ownership_readiness_enabled": true,
+          "multi_user_auth_enabled": false
+        },
+        "placeholder_flags": [
+          "multi_user_auth_enabled"
+        ],
+        "claims_production_ready": false,
+        "env_values": {
+          "provider_mode": "mock",
+          "notification_channel": "console",
+          "export_output_mode": "dry_run",
+          "export_output_dir": "./tmp/jobradar_demo_exports",
+          "export_format": "json"
+        },
+        "env_source": {
+          "provider_mode": "config",
+          "notification_channel": "config",
+          "export_output_mode": "config",
+          "export_output_dir": "config",
+          "export_format": "config"
+        },
+        "boundary_notes": "Demo mode should prioritize deterministic outputs over production delivery semantics."
+      },
+      "expected_valid": true,
+      "notes": "Valid demo assumptions with dry-run export and explicit non-production posture."
+    },
+    {
+      "fixture_id": "CFG-003",
+      "mode": "demo",
+      "assumption_summary": "Invalid honesty case: production-ready claim while placeholder auth flag remains false.",
+      "payload": {
+        "schema_version": "1.0",
+        "app_mode": "demo",
+        "feature_flags": {
+          "export_enabled": true,
+          "archive_enabled": true,
+          "ownership_readiness_enabled": true,
+          "multi_user_auth_enabled": false
+        },
+        "placeholder_flags": [
+          "multi_user_auth_enabled"
+        ],
+        "claims_production_ready": true,
+        "env_values": {
+          "provider_mode": "mock",
+          "notification_channel": "console",
+          "export_output_mode": "filesystem",
+          "export_output_dir": "./tmp/jobradar_demo_exports",
+          "export_format": "json"
+        },
+        "env_source": {
+          "provider_mode": "config",
+          "notification_channel": "config",
+          "export_output_mode": "config",
+          "export_output_dir": "config",
+          "export_format": "config"
+        },
+        "boundary_notes": "This intentionally overclaims readiness."
+      },
+      "expected_valid": false,
+      "notes": "Placeholder-enabled boundaries must not claim production-ready status."
+    },
+    {
+      "fixture_id": "CFG-004",
+      "mode": "local_dev",
+      "assumption_summary": "Invalid output-mode case: export enabled but output mode disabled and missing boundary note.",
+      "payload": {
+        "schema_version": "1.0",
+        "app_mode": "local_dev",
+        "feature_flags": {
+          "export_enabled": true,
+          "archive_enabled": true,
+          "ownership_readiness_enabled": true,
+          "multi_user_auth_enabled": false
+        },
+        "placeholder_flags": [
+          "multi_user_auth_enabled"
+        ],
+        "claims_production_ready": false,
+        "env_values": {
+          "provider_mode": "mock",
+          "notification_channel": "console",
+          "export_output_mode": "disabled",
+          "export_output_dir": "",
+          "export_format": "json"
+        },
+        "env_source": {
+          "provider_mode": "default",
+          "notification_channel": "default",
+          "export_output_mode": "config",
+          "export_output_dir": "config",
+          "export_format": "default"
+        },
+        "boundary_notes": ""
+      },
+      "expected_valid": false,
+      "notes": "Export-enabled mode cannot disable output and boundary notes must be non-empty."
+    }
+  ]
+}

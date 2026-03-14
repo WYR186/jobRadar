@@ -1,0 +1,18 @@
+Firstname Lastname
+Email: student@example.com | Phone: +1-217-555-0139
+
+EDUCATION
+University of Illinois Urbana-Champaign, B.S. Computer Science, GPA: 3.8/4.0
+
+SKILLS
+Python, TypeScript, SQL, FastAPI, React, PostgreSQL, Docker
+
+EXPERIENCE
+Software Engineer Intern, Example Startup (2025)
+- Built backend APIs with FastAPI and PostgreSQL.
+- Reduced average API latency by 28% via query tuning and caching.
+
+PROJECTS
+Job Search Assistant
+- Implemented keyword extraction and ranking for job descriptions.
+- Added explainable score breakdown and resume variant recommendation.

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "b2a5a91f-2e2c-45d4-97d0-1be9a1b8725d",
+      "variant": "swe",
+      "filename": "resume_swe_2026.txt",
+      "file_size": 984,
+      "mime_type": "text/plain",
+      "is_active": true,
+      "created_at": "2026-03-10T18:42:31.120000"
+    },
+    {
+      "id": "8cc34ff9-b4a1-4f07-91bf-cf9b3460be8a",
+      "variant": "data",
+      "filename": "resume_data_2026.pdf",
+      "file_size": 238411,
+      "mime_type": "application/pdf",
+      "is_active": true,
+      "created_at": "2026-03-09T21:05:12.780000"
+    }
+  ]
+}

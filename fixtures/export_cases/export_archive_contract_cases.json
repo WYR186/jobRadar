@@ -1,0 +1,464 @@
+{
+  "fixture_set": "export_archive_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "EXP-001",
+      "export_type": "job_decision_export",
+      "input_snapshot_summary": "Qualified/Stretch/Low Chance decision rows exported with owner-scoped snapshot metadata.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records"
+      ],
+      "expected_optional_fields": [
+        "latest_snapshot_generated_at",
+        "historical_window",
+        "export_format"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "job_decision_export",
+        "export_id": "exp-job-001",
+        "generated_at": "2026-03-13T18:20:00Z",
+        "latest_snapshot_generated_at": "2026-03-13T18:10:00Z",
+        "historical_window": {
+          "start_at": "2026-03-10T00:00:00Z",
+          "end_at": "2026-03-13T18:10:00Z"
+        },
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "User-scope fields are present for migration readiness, not auth completeness."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-101", "job-102"],
+          "resume_ids": ["resume-swe"],
+          "feedback_event_ids": []
+        },
+        "records": [
+          {
+            "record_id": "row-1",
+            "owner_id": "default",
+            "job_id": "job-101",
+            "classification": "Qualified",
+            "total_score": 0.86,
+            "sponsorship_status": "confirmed",
+            "best_resume_id": "resume-swe",
+            "decided_at": "2026-03-12T12:00:00Z"
+          },
+          {
+            "record_id": "row-2",
+            "owner_id": "default",
+            "job_id": "job-102",
+            "classification": "Stretch",
+            "total_score": 0.61,
+            "sponsorship_status": "unknown",
+            "best_resume_id": "resume-swe",
+            "decided_at": "2026-03-13T09:30:00Z"
+          }
+        ],
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Baseline job decision export with readiness-only ownership semantics."
+    },
+    {
+      "fixture_id": "EXP-002",
+      "export_type": "digest_export",
+      "input_snapshot_summary": "Daily digest export with ranked digest items and sponsor risk context.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records"
+      ],
+      "expected_optional_fields": [
+        "historical_window",
+        "export_format"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "digest_export",
+        "export_id": "exp-digest-001",
+        "generated_at": "2026-03-13T18:22:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Digest payload remains single-user scoped."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-201", "job-202"],
+          "resume_ids": ["resume-ml"],
+          "feedback_event_ids": []
+        },
+        "records": [
+          {
+            "record_id": "dig-1",
+            "owner_id": "default",
+            "digest_date": "2026-03-13",
+            "items": [
+              {
+                "job_id": "job-201",
+                "classification": "Qualified",
+                "total_score": 0.82
+              },
+              {
+                "job_id": "job-202",
+                "classification": "Stretch",
+                "total_score": 0.64
+              }
+            ],
+            "created_at": "2026-03-13T17:55:00Z"
+          }
+        ],
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Digest export ensures ranking/list format consistency for archive replay."
+    },
+    {
+      "fixture_id": "EXP-003",
+      "export_type": "feedback_history_export",
+      "input_snapshot_summary": "Feedback timeline export for applied/skipped events with owner and job linkage.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records"
+      ],
+      "expected_optional_fields": [
+        "historical_window",
+        "latest_snapshot_generated_at"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "feedback_history_export",
+        "export_id": "exp-feedback-001",
+        "generated_at": "2026-03-13T18:25:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Feedback ownership metadata is readiness-only."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-301"],
+          "resume_ids": ["resume-swe"],
+          "feedback_event_ids": ["evt-1", "evt-2"]
+        },
+        "records": [
+          {
+            "record_id": "fb-row-1",
+            "owner_id": "default",
+            "event_id": "evt-1",
+            "job_id": "job-301",
+            "action": "applied",
+            "created_at": "2026-03-12T15:20:00Z"
+          },
+          {
+            "record_id": "fb-row-2",
+            "owner_id": "default",
+            "event_id": "evt-2",
+            "job_id": "job-301",
+            "action": "interview",
+            "created_at": "2026-03-13T10:00:00Z"
+          }
+        ],
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Feedback history export covers historical semantics and event linkage integrity."
+    },
+    {
+      "fixture_id": "EXP-004",
+      "export_type": "summary_export",
+      "input_snapshot_summary": "System summary snapshot for acceptance reporting and archive metadata checks.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "summary"
+      ],
+      "expected_optional_fields": [
+        "records",
+        "historical_window"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "summary_export",
+        "export_id": "exp-summary-001",
+        "generated_at": "2026-03-13T18:28:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Summary export should not imply multi-user implementation."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": [],
+          "resume_ids": [],
+          "feedback_event_ids": []
+        },
+        "summary": {
+          "total_jobs": 245,
+          "total_decisions": 221,
+          "total_feedback_events": 37,
+          "qualified_count": 44,
+          "stretch_count": 129,
+          "low_chance_count": 48,
+          "blocked_count": 0
+        },
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Summary export validates archive-oriented aggregate consistency fields."
+    },
+    {
+      "fixture_id": "EXP-005",
+      "export_type": "partial_sparse_export",
+      "input_snapshot_summary": "Sparse export where optional decision metadata is absent but canonical references remain intact.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records",
+        "sparse_fields"
+      ],
+      "expected_optional_fields": [
+        "summary",
+        "latest_snapshot_generated_at"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "partial_sparse_export",
+        "export_id": "exp-sparse-001",
+        "generated_at": "2026-03-13T18:30:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "partial",
+          "readiness_notes": "Sparse export intentionally omits optional explanation fields."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-401"],
+          "resume_ids": [],
+          "feedback_event_ids": []
+        },
+        "sparse_fields": [
+          "recommended_resume",
+          "key_reasons",
+          "caution_notes"
+        ],
+        "records": [
+          {
+            "record_id": "sparse-row-1",
+            "owner_id": "default",
+            "job_id": "job-401",
+            "classification": "Stretch",
+            "total_score": 0.58,
+            "sponsorship_status": "unknown",
+            "decided_at": "2026-03-13T08:20:00Z"
+          }
+        ],
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Partial record export should remain contract-valid with sparse field declaration."
+    },
+    {
+      "fixture_id": "EXP-006",
+      "export_type": "placeholder_heavy_export",
+      "input_snapshot_summary": "Readiness-only export carrying explicit placeholder flags for future multi-user boundaries.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records",
+        "readiness_only_fields",
+        "placeholder_honesty_note"
+      ],
+      "expected_optional_fields": [
+        "summary",
+        "export_format"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "placeholder_heavy_export",
+        "export_id": "exp-placeholder-001",
+        "generated_at": "2026-03-13T18:32:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "multi_user_readiness_placeholder",
+          "readiness_status": "future_multi_user",
+          "readiness_notes": "Scope fields exist for migration planning only."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-501"],
+          "resume_ids": ["resume-ml"],
+          "feedback_event_ids": ["evt-501"]
+        },
+        "records": [
+          {
+            "record_id": "ph-row-1",
+            "owner_id": "default",
+            "job_id": "job-501",
+            "classification": "Qualified",
+            "total_score": 0.79,
+            "sponsorship_status": "confirmed",
+            "decided_at": "2026-03-13T07:10:00Z"
+          }
+        ],
+        "readiness_only_fields": [
+          "owner_scope.team_id",
+          "owner_scope.org_id",
+          "record.visibility_scope"
+        ],
+        "placeholder_honesty_note": "These fields are placeholders and not active auth/org boundaries.",
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": true,
+      "notes": "Placeholder-heavy case is valid only when honesty markers are explicit and production_ready=false."
+    },
+    {
+      "fixture_id": "EXP-007",
+      "export_type": "job_decision_export",
+      "input_snapshot_summary": "Invalid export with broken historical semantics and timestamp ordering.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records"
+      ],
+      "expected_optional_fields": [
+        "historical_window",
+        "latest_snapshot_generated_at"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "job_decision_export",
+        "export_id": "exp-job-002",
+        "generated_at": "2026-03-13T18:35:00Z",
+        "latest_snapshot_generated_at": "2026-03-13T19:00:00Z",
+        "historical_window": {
+          "start_at": "2026-03-13T12:00:00Z",
+          "end_at": "2026-03-12T12:00:00Z"
+        },
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "single_user_placeholder",
+          "readiness_status": "readiness_only",
+          "readiness_notes": "Still readiness-only."
+        },
+        "entity_links": {
+          "owner_id": "default",
+          "job_ids": ["job-601"],
+          "resume_ids": [],
+          "feedback_event_ids": []
+        },
+        "records": [
+          {
+            "record_id": "row-invalid-1",
+            "owner_id": "default",
+            "job_id": "job-601",
+            "classification": "Qualified",
+            "total_score": 0.88,
+            "sponsorship_status": "confirmed",
+            "decided_at": "2026-03-13T13:00:00Z"
+          }
+        ],
+        "production_ready": false,
+        "export_format": "json"
+      },
+      "expected_valid": false,
+      "notes": "latest snapshot cannot be newer than export generation and historical window ordering must be valid."
+    },
+    {
+      "fixture_id": "EXP-008",
+      "export_type": "feedback_history_export",
+      "input_snapshot_summary": "Invalid linkage/export honesty: owner mismatch and production-ready claim despite placeholder scope.",
+      "expected_required_fields": [
+        "schema_version",
+        "export_type",
+        "export_id",
+        "generated_at",
+        "owner_scope",
+        "entity_links",
+        "records"
+      ],
+      "expected_optional_fields": [
+        "readiness_only_fields",
+        "placeholder_honesty_note"
+      ],
+      "payload": {
+        "schema_version": "1.0",
+        "export_type": "feedback_history_export",
+        "export_id": "exp-feedback-002",
+        "generated_at": "2026-03-13T18:38:00Z",
+        "owner_scope": {
+          "owner_id": "default",
+          "scope_mode": "multi_user_readiness_placeholder",
+          "readiness_status": "future_multi_user",
+          "readiness_notes": "Placeholder path."
+        },
+        "entity_links": {
+          "owner_id": "user-b",
+          "job_ids": ["job-701"],
+          "resume_ids": [],
+          "feedback_event_ids": ["evt-701"]
+        },
+        "records": [
+          {
+            "record_id": "fb-invalid-1",
+            "owner_id": "user-b",
+            "event_id": "evt-701",
+            "job_id": "job-701",
+            "action": "applied",
+            "created_at": "2026-03-13T10:00:00Z"
+          }
+        ],
+        "production_ready": true,
+        "export_format": "json"
+      },
+      "expected_valid": false,
+      "notes": "Owner linkage must be consistent and readiness-only placeholder exports cannot claim production_ready=true."
+    }
+  ]
+}

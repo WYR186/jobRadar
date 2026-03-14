@@ -1,0 +1,36 @@
+name: score_trigger_sequence
+updated_at: "2026-03-13"
+sequence:
+  - step: ensure_job_exists
+    type: api
+    endpoint: POST /jobs/import/text
+    request_file: examples/seed/jobs/import_text_data_new_grad.json
+    output: job_id
+
+  - step: ensure_preferences_exist
+    type: api
+    endpoint: PATCH /preferences
+    request_file: examples/seed/preferences/preferences_patch_default_focus.json
+
+  - step: ensure_resume_exists
+    type: api
+    endpoint: POST /resumes/upload
+    form_fields:
+      variant: swe
+      file: examples/seed/files/resume_swe_sample.txt
+
+  - step: trigger_scoring_worker
+    type: worker_task
+    task: scoring.score_job
+    command: >
+      celery -A apps.worker.main.celery_app call scoring.score_job --args='["<job_id>", "default"]'
+    status: placeholder_task_exists
+    note: scoring task currently returns placeholder response
+
+  - step: get_score
+    type: api_placeholder
+    endpoint: not_available_yet
+    note: no score retrieval REST endpoint is exposed in current API routers
+assumptions:
+  - Scoring API route contract is pending backend mainline stabilization.
+  - Worker task name is stable (`scoring.score_job`) in current repository.

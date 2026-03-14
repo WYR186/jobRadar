@@ -1,0 +1,13 @@
+{
+  "require_sponsorship": true,
+  "visa_status": "F1-OPT",
+  "target_job_types": ["intern", "new_grad"],
+  "target_domains": ["swe", "ml", "data"],
+  "target_locations": ["San Jose, CA", "Seattle, WA", "Chicago, IL"],
+  "remote_ok": true,
+  "min_score_threshold": 0.45,
+  "notify_above_score": 0.7,
+  "blocked_companies": ["Example Consulting Group"],
+  "blocked_keywords": ["clearance required", "US citizenship required"],
+  "notification_channels": ["console"]
+}

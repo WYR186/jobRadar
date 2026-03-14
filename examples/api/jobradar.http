@@ -1,0 +1,115 @@
+@baseUrl = http://localhost:8000
+@jobId = REPLACE_WITH_JOB_ID
+@resumeId = REPLACE_WITH_RESUME_ID
+
+### Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Import job by URL
+POST {{baseUrl}}/jobs/import/url
+Content-Type: application/json
+
+{
+  "url": "https://boards.greenhouse.io/exampleai/jobs/5432101",
+  "source": "greenhouse"
+}
+
+### Import job by text
+POST {{baseUrl}}/jobs/import/text
+Content-Type: application/json
+
+{
+  "title": "Software Engineer Intern",
+  "company": "Orbit Labs",
+  "raw_text": "Orbit Labs is hiring a Software Engineer Intern for Summer 2026 in San Jose, CA. Candidates should have strong Python or TypeScript fundamentals, exposure to backend APIs, and comfort with SQL. F-1 OPT candidates are welcome to apply. CPT/OPT support is available for interns.",
+  "source": "manual",
+  "source_url": "https://jobs.orbitlabs.ai/internships/software-engineer",
+  "apply_url": "https://jobs.orbitlabs.ai/apply/software-engineer-intern",
+  "location": "San Jose, CA",
+  "posted_at": "2026-02-20T00:00:00Z"
+}
+
+### List jobs
+GET {{baseUrl}}/jobs?limit=20&offset=0
+Accept: application/json
+
+### List jobs with filters
+GET {{baseUrl}}/jobs?sponsorship_status=unknown&job_type=intern&remote=true&limit=20&offset=0
+Accept: application/json
+
+### Get job detail
+GET {{baseUrl}}/jobs/{{jobId}}
+Accept: application/json
+
+### Upload resume (text/plain sample)
+# Note: use examples/seed/files/resume_swe_sample.txt as file content.
+POST {{baseUrl}}/resumes/upload
+Content-Type: multipart/form-data; boundary=JobRadarBoundary
+
+--JobRadarBoundary
+Content-Disposition: form-data; name="variant"
+
+swe
+--JobRadarBoundary
+Content-Disposition: form-data; name="file"; filename="resume_swe_sample.txt"
+Content-Type: text/plain
+
+< ../seed/files/resume_swe_sample.txt
+--JobRadarBoundary--
+
+### List resumes
+GET {{baseUrl}}/resumes
+Accept: application/json
+
+### Get resume detail
+GET {{baseUrl}}/resumes/{{resumeId}}
+Accept: application/json
+
+### Get preferences
+GET {{baseUrl}}/preferences
+Accept: application/json
+
+### Patch preferences
+PATCH {{baseUrl}}/preferences
+Content-Type: application/json
+
+{
+  "require_sponsorship": true,
+  "visa_status": "F1-OPT",
+  "target_job_types": ["intern", "new_grad"],
+  "target_domains": ["swe", "ml", "data"],
+  "target_locations": ["San Jose, CA", "Seattle, WA"],
+  "remote_ok": true,
+  "min_score_threshold": 0.45,
+  "notify_above_score": 0.7,
+  "blocked_companies": ["Example Consulting Group"],
+  "blocked_keywords": ["clearance required"],
+  "notification_channels": ["console"]
+}
+
+### [Placeholder] Trigger extraction via REST
+# As of 2026-03-13, no extraction trigger REST endpoint is exposed.
+# Worker fallback command (available now):
+# celery -A apps.worker.main.celery_app call ingestion.extract_job --args='["<job_id>"]'
+
+### [Placeholder] Get extraction result via REST
+# As of 2026-03-13, no extraction GET endpoint is exposed.
+
+### [Placeholder] Trigger score via REST
+# As of 2026-03-13, no score trigger REST endpoint is exposed.
+# Worker fallback command (available now):
+# celery -A apps.worker.main.celery_app call scoring.score_job --args='["<job_id>", "default"]'
+
+### [Placeholder] Get score via REST
+# As of 2026-03-13, no score GET endpoint is exposed.
+
+### [Placeholder] Get notification digest via REST
+# As of 2026-03-13, no notification/digest REST endpoint is exposed.
+# Demo expected output template:
+# examples/seed/notifications/digest_expected_example.json
+
+### [Placeholder] Write feedback action via REST
+# As of 2026-03-13, no feedback REST endpoint is exposed.
+# Demo payload template:
+# examples/seed/feedback/feedback_action_applied.json

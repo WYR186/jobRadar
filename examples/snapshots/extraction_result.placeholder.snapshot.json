@@ -1,0 +1,16 @@
+{
+  "placeholder": true,
+  "status": "pending_api_contract",
+  "suggested_shape": {
+    "job_id": "a7ef67a8-7b87-4b76-9e4d-c84d0a03f44a",
+    "sponsorship_status": "likely",
+    "sponsorship_confidence": 0.81,
+    "tech_stack": ["python", "sql", "fastapi"],
+    "domains": ["swe", "backend"],
+    "required_skills": ["python", "sql"],
+    "preferred_skills": ["docker"],
+    "extraction_method": "rule_based",
+    "extracted_at": "2026-03-13T20:15:00Z"
+  },
+  "note": "No extraction REST read endpoint is exposed in current branch."
+}

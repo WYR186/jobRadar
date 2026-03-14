@@ -1,0 +1,64 @@
+{
+  "fixture_set": "resume_route_payload_contract_cases",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "cases": [
+    {
+      "fixture_id": "ROUTE-C001",
+      "payload": {
+        "schema_version": "1.0",
+        "scoring_version": "0.4",
+        "job_id": "job-route-c-001",
+        "user_id": "default",
+        "best_resume_id": "resume-ml-v2",
+        "selected_resume_reason": "ML resume has stronger project relevance and required skill overlap.",
+        "route_scores": [
+          {
+            "resume_id": "resume-ml-v2",
+            "resume_variant": "ml",
+            "score": 0.84,
+            "active": true
+          },
+          {
+            "resume_id": "resume-swe-v1",
+            "resume_variant": "swe",
+            "score": 0.81,
+            "active": true
+          }
+        ],
+        "generated_at": "2026-03-13T12:10:00Z",
+        "decision_label": "Stretch"
+      },
+      "expected_valid": true,
+      "notes": "Valid route payload with close-call routing and explicit selection rationale."
+    },
+    {
+      "fixture_id": "ROUTE-C002",
+      "payload": {
+        "schema_version": "x",
+        "scoring_version": "0.4",
+        "job_id": "job-route-c-002",
+        "best_resume_id": "resume-swe-v1",
+        "selected_resume_reason": "",
+        "route_scores": [
+          {
+            "resume_id": "resume-swe-v1",
+            "resume_variant": "swe",
+            "score": 0.72,
+            "active": false
+          },
+          {
+            "resume_id": "resume-ml-v2",
+            "resume_variant": "ml",
+            "score": 0.74,
+            "active": false
+          }
+        ],
+        "generated_at": "invalid-time",
+        "decision_label": "Strong"
+      },
+      "expected_valid": false,
+      "notes": "Invalid payload should fail on version format, active-route requirement, timestamp, and label enum."
+    }
+  ]
+}

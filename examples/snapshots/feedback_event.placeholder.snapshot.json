@@ -1,0 +1,14 @@
+{
+  "placeholder": true,
+  "status": "pending_api_contract",
+  "suggested_shape": {
+    "event_id": "4dbf087d-2f11-4cb5-8ccb-4d61195c59dd",
+    "job_id": "a7ef67a8-7b87-4b76-9e4d-c84d0a03f44a",
+    "user_id": "default",
+    "action": "applied",
+    "resume_used": "swe",
+    "notes": "Applied after review",
+    "created_at": "2026-03-13T20:30:00Z"
+  },
+  "note": "Feedback write/read API endpoints are not exposed in current branch."
+}

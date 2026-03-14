@@ -1,0 +1,114 @@
+{
+  "pass_id": "final_contract_validation_pass",
+  "version": "0.1.0",
+  "generated_on": "2026-03-13",
+  "validation_outcome": "pass_with_non_critical_risks",
+  "summary": "Core shared contracts pass current validation suites. Remaining risks are primarily QA-layer schema ownership and boundary sensitivity.",
+  "objects": [
+    {
+      "object": "CanonicalJob",
+      "validator": "validate_canonical_job",
+      "tests": [
+        "tests/contracts/test_schema_contract_validators.py"
+      ],
+      "outcome": "pass",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "URL/content_hash assumptions may need extension if upstream source formats expand"
+      ],
+      "unstable_fields_or_areas": []
+    },
+    {
+      "object": "ExtractionResult",
+      "validator": "validate_extraction_result",
+      "tests": [
+        "tests/contracts/test_extraction_output_contracts.py",
+        "tests/contracts/test_fixture_contract_cases.py"
+      ],
+      "outcome": "partial",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "Evidence provenance fields are not frozen in shared contract"
+      ],
+      "unstable_fields_or_areas": [
+        "raw_signals provenance granularity"
+      ]
+    },
+    {
+      "object": "ScoreResult",
+      "validator": "validate_score_result",
+      "tests": [
+        "tests/contracts/test_score_classification_contracts.py",
+        "tests/contracts/test_fixture_contract_cases.py"
+      ],
+      "outcome": "partial",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "Boundary labels remain sensitive to scoring weight changes"
+      ],
+      "unstable_fields_or_areas": [
+        "classification near thresholds"
+      ]
+    },
+    {
+      "object": "NotificationPayload",
+      "validator": "validate_notification_payload",
+      "tests": [
+        "tests/contracts/test_notification_feedback_contracts.py"
+      ],
+      "outcome": "pass",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "Digest/history shapes are validated in QA-layer helpers"
+      ],
+      "unstable_fields_or_areas": [
+        "digest linkage semantics"
+      ]
+    },
+    {
+      "object": "FeedbackEvent",
+      "validator": "validate_feedback_event",
+      "tests": [
+        "tests/contracts/test_schema_contract_validators.py",
+        "tests/contracts/test_notification_feedback_contracts.py"
+      ],
+      "outcome": "partial",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "Extended funnel actions are not in shared action enum"
+      ],
+      "unstable_fields_or_areas": [
+        "action enum expansion"
+      ]
+    },
+    {
+      "object": "AggregateOrDetailPayload",
+      "validator": "qa_conclusion_only",
+      "tests": [],
+      "outcome": "risky",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "No dedicated aggregate/detail acceptance fixtures in current bounded scope"
+      ],
+      "unstable_fields_or_areas": [
+        "read model shape ownership"
+      ]
+    },
+    {
+      "object": "ExportArchivePayload",
+      "validator": "validate_export_archive_payload",
+      "tests": [
+        "tests/contracts/test_export_archive_contracts.py"
+      ],
+      "outcome": "partial",
+      "critical_issues": [],
+      "non_critical_issues": [
+        "Contract currently lives in QA layer while shared schema ownership is pending"
+      ],
+      "unstable_fields_or_areas": [
+        "placeholder-heavy readiness fields",
+        "shared ownership of archive/export schema"
+      ]
+    }
+  ]
+}
